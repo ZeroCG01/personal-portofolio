@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="ghBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="55%" stop-color="#0B1222"/>
+      <stop offset="100%" stop-color="#06141F"/>
+    </linearGradient>
+    <radialGradient id="cyanGlow" cx="78%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Obsidian Navy & Cyan Glow Backdrop -->
+  <rect width="1200" height="675" rx="16" fill="url(#ghBg)"/>
+  <rect width="1200" height="675" rx="16" fill="url(#cyanGlow)"/>
+
+  <!-- Subtle Grid Accent -->
+  <g stroke="#1E293B" stroke-opacity="0.45" stroke-width="1">
+    <line x1="0" y1="135" x2="1200" y2="135"/>
+    <line x1="0" y1="270" x2="1200" y2="270"/>
+    <line x1="0" y1="405" x2="1200" y2="405"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+  </g>
+
+  <!-- Top App Header Bar -->
+  <rect x="48" y="42" width="1104" height="72" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="70" y="58" width="40" height="40" rx="10" fill="#083344" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M84 72h12v14H84z" fill="none" stroke="#22D3EE" stroke-width="2" rx="2"/>
+  <path d="M87 72v-3a3 3 0 0 1 6 0v3" fill="none" stroke="#22D3EE" stroke-width="2"/>
+  <text x="126" y="76" font-family="Inter, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">GetHired</text>
+  <text x="126" y="96" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#94A3B8">Mobile Job Application Tracker · Offline-First SQLite</text>
+
+  <!-- Offline Pill + Bilingual Pill -->
+  <rect x="850" y="62" width="140" height="32" rx="16" fill="#052E16" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="870" cy="78" r="4" fill="#4ADE80"/>
+  <text x="883" y="83" font-family="'Courier New', monospace" font-size="12.5" font-weight="600" fill="#86EFAC">100% OFFLINE</text>
+  <rect x="1004" y="62" width="124" height="32" rx="16" fill="#083344" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1028" y="83" font-family="'Courier New', monospace" font-size="12.5" font-weight="600" fill="#67E8F9">ID / EN</text>
+
+  <!-- Left Column: Job Applications List Mockup -->
+  <rect x="48" y="138" width="656" height="492" rx="16" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="76" y="178" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#E2E8F0">Active Applications</text>
+  <text x="234" y="178" font-family="'Courier New', monospace" font-size="13" fill="#64748B">· One-tap Status &amp; Timeline</text>
+
+  <!-- Filter Pills -->
+  <rect x="76" y="196" width="64" height="28" rx="14" fill="#0E7490"/>
+  <text x="97" y="214" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F0F9FF">All</text>
+  <rect x="150" y="196" width="96" height="28" rx="14" fill="#1E293B"/>
+  <text x="169" y="214" font-family="Inter, sans-serif" font-size="12" fill="#94A3B8">Interview</text>
+  <rect x="256" y="196" width="88" height="28" rx="14" fill="#1E293B"/>
+  <text x="275" y="214" font-family="Inter, sans-serif" font-size="12" fill="#94A3B8">Offering</text>
+  <rect x="354" y="196" width="110" height="28" rx="14" fill="#1E293B"/>
+  <text x="372" y="214" font-family="Inter, sans-serif" font-size="12" fill="#94A3B8">Custom MCU</text>
+
+  <!-- Card 1 -->
+  <rect x="76" y="242" width="600" height="106" rx="12" fill="#111C33" stroke="#22D3EE" stroke-opacity="0.32" stroke-width="1.2"/>
+  <text x="98" y="274" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">Full-Stack Software Engineer</text>
+  <text x="98" y="298" font-family="Inter, sans-serif" font-size="13.5" fill="#94A3B8">Tech Corp Indonesia · LinkedIn · Remote</text>
+  <text x="98" y="326" font-family="'Courier New', monospace" font-size="12" fill="#64748B">Applied → Screening → Technical Test → User Interview</text>
+  <rect x="546" y="258" width="110" height="28" rx="14" fill="#083344" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="571" y="276" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#67E8F9">Interview</text>
+
+  <!-- Card 2 -->
+  <rect x="76" y="366" width="600" height="106" rx="12" fill="#111C33" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="98" y="398" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">Backend Developer (Node.js / Go)</text>
+  <text x="98" y="422" font-family="Inter, sans-serif" font-size="13.5" fill="#94A3B8">FinTech Nusantara · Glints · Hybrid</text>
+  <text x="98" y="450" font-family="'Courier New', monospace" font-size="12" fill="#64748B">Applied → Coding Challenge → Final Offer</text>
+  <rect x="556" y="382" width="100" height="28" rx="14" fill="#052E16" stroke="#22C55E" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="580" y="400" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#86EFAC">Offering</text>
+
+  <!-- Card 3 -->
+  <rect x="76" y="490" width="600" height="106" rx="12" fill="#111C33" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="98" y="522" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">React Native Mobile Developer</text>
+  <text x="98" y="546" font-family="Inter, sans-serif" font-size="13.5" fill="#94A3B8">Digital Studio Jakarta · JobStreet · On-site</text>
+  <text x="98" y="574" font-family="'Courier New', monospace" font-size="12" fill="#64748B">Duplicate check passed · Logged in 18s</text>
+  <rect x="556" y="506" width="100" height="28" rx="14" fill="#2E1065" stroke="#A855F7" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="577" y="524" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#D8B4FE">Tech Test</text>
+
+  <!-- Right Column: Analytics Dashboard & Response Rate -->
+  <rect x="728" y="138" width="424" height="492" rx="16" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="756" y="178" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#E2E8F0">Analytics Dashboard</text>
+
+  <!-- KPI Stat Boxes -->
+  <rect x="756" y="198" width="176" height="96" rx="12" fill="#111C33" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="774" y="226" font-family="Inter, sans-serif" font-size="12" fill="#94A3B8">Response Rate</text>
+  <text x="774" y="270" font-family="Inter, sans-serif" font-size="34" font-weight="800" fill="#22D3EE">38.4%</text>
+
+  <rect x="948" y="198" width="176" height="96" rx="12" fill="#111C33" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="966" y="226" font-family="Inter, sans-serif" font-size="12" fill="#94A3B8">Total Logged</text>
+  <text x="966" y="270" font-family="Inter, sans-serif" font-size="34" font-weight="800" fill="#F8FAFC">42</text>
+
+  <!-- Source Effectiveness Bars -->
+  <text x="756" y="334" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#CBD5E1">Job Source Effectiveness</text>
+
+  <text x="756" y="366" font-family="Inter, sans-serif" font-size="12.5" fill="#94A3B8">LinkedIn</text>
+  <text x="1090" y="366" font-family="'Courier New', monospace" font-size="12.5" fill="#67E8F9">52%</text>
+  <rect x="756" y="376" width="368" height="10" rx="5" fill="#1E293B"/>
+  <rect x="756" y="376" width="248" height="10" rx="5" fill="url(#accentCyan)"/>
+
+  <text x="756" y="418" font-family="Inter, sans-serif" font-size="12.5" fill="#94A3B8">Glints</text>
+  <text x="1090" y="418" font-family="'Courier New', monospace" font-size="12.5" fill="#A78BFA">31%</text>
+  <rect x="756" y="428" width="368" height="10" rx="5" fill="#1E293B"/>
+  <rect x="756" y="428" width="166" height="10" rx="5" fill="#8B5CF6"/>
+
+  <text x="756" y="470" font-family="Inter, sans-serif" font-size="12.5" fill="#94A3B8">JobStreet</text>
+  <text x="1090" y="470" font-family="'Courier New', monospace" font-size="12.5" fill="#86EFAC">17%</text>
+  <rect x="756" y="480" width="368" height="10" rx="5" fill="#1E293B"/>
+  <rect x="756" y="480" width="112" height="10" rx="5" fill="#22C55E"/>
+
+  <!-- Bottom Export & Tech Badge -->
+  <rect x="756" y="528" width="368" height="72" rx="12" fill="#0B162B" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="776" y="558" font-family="'Courier New', monospace" font-size="12.5" font-weight="600" fill="#67E8F9">Expo · React Native · TypeScript</text>
+  <text x="776" y="582" font-family="Inter, sans-serif" font-size="12" fill="#94A3B8">SQLite · Zustand · i18next · CSV Export (UTF-8)</text>
+</svg>

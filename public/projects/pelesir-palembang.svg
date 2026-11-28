@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="pelesirBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" rx="16" fill="url(#pelesirBg)"/>
+  <rect x="20" y="20" width="1160" height="50" rx="8" fill="#1E293B"/>
+  <circle cx="50" cy="45" r="8" fill="#EF4444"/>
+  <circle cx="75" cy="45" r="8" fill="#F59E0B"/>
+  <circle cx="100" cy="45" r="8" fill="#10B981"/>
+  <text x="140" y="50" font-family="'Courier New', monospace" font-size="16" fill="#94A3B8">pelesirpalembang.id — Interactive Tourism &amp; RAG AI</text>
+  
+  <!-- Left panel: Destination Map mock -->
+  <rect x="50" y="100" width="600" height="500" rx="12" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+  <text x="80" y="145" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">Ampera Bridge &amp; Kemaro Island</text>
+  <text x="80" y="175" font-family="Inter, sans-serif" font-size="14" fill="#94A3B8">Geospatial interactive itinerary and landmark details</text>
+  <circle cx="200" cy="300" r="14" fill="#1D9BF0"/>
+  <circle cx="350" cy="400" r="14" fill="#10B981"/>
+  <circle cx="480" cy="260" r="14" fill="#F59E0B"/>
+  <path d="M200 300 Q280 370 350 400 T480 260" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6,6"/>
+
+  <!-- Right panel: AI Chatbot mock -->
+  <rect x="680" y="100" width="470" height="500" rx="12" fill="#0B132B" stroke="#1D9BF0" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="710" y="130" width="410" height="40" rx="8" fill="#1C2541"/>
+  <text x="730" y="155" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#38BDF8">🤖 Pelesir AI Travel Assistant</text>
+  <rect x="710" y="190" width="340" height="60" rx="10" fill="#1E293B"/>
+  <text x="725" y="225" font-family="Inter, sans-serif" font-size="13" fill="#E2E8F0">Where can I find the most authentic Pempek in Palembang?</text>
+  <rect x="780" y="270" width="340" height="90" rx="10" fill="#1D9BF0" fill-opacity="0.15" stroke="#1D9BF0" stroke-opacity="0.3"/>
+  <text x="795" y="300" font-family="Inter, sans-serif" font-size="13" fill="#F8FAFC">Try Kampung Pempek 26 Ilir or Pempek Vico</text>
+  <text x="795" y="325" font-family="Inter, sans-serif" font-size="13" fill="#94A3B8">opposite Palembang Indah Mall. Opening at 08:00 AM.</text>
+</svg>
+

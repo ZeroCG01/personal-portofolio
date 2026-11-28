@@ -1,0 +1,532 @@
+export type Link = {
+  label: string;
+  href: string;
+};
+
+export type Profile = {
+  name: string;
+  handle?: string;
+  title: string;
+  bio: string;
+  location?: string;
+  technicalHighlights: string[];
+  website?: Link;
+  github: string;
+  linkedin?: string;
+  email: string;
+  avatar: string;
+  banner: string;
+  cvUrl: string;
+  openToWork?: boolean;
+};
+
+export type Project = {
+  id: string;
+  title: string;
+  year: number;
+  category?: string;
+  featured?: boolean;
+  description: string;
+  problem?: string;
+  solution?: string;
+  contribution?: string[];
+  technicalDetails?: string[];
+  challenges?: string[];
+  outcomes?: string[];
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  stack: string[];
+  liveUrl?: string;
+  repoUrl?: string;
+  caseStudyUrl?: string;
+};
+
+export type ExperienceKind =
+  | "work"
+  | "education"
+  | "training"
+  | "leadership"
+  | "activity";
+
+export type Experience = {
+  id: string;
+  organization: string;
+  role: string;
+  kind: ExperienceKind;
+  employmentType?: string;
+  start: string;
+  end: string | "present";
+  duration?: string;
+  badgeColor?: string;
+  logo?: string;
+  logoBg?: string;
+  description?: string;
+  highlights: string[];
+  organizationUrl?: string;
+};
+
+export type SkillCategory =
+  | "Programming Languages"
+  | "Frontend Development"
+  | "Backend Development"
+  | "Database & Storage"
+  | "AI & Machine Learning"
+  | "DevOps & Tools";
+
+export type SkillGroup = {
+  group: SkillCategory;
+  skills: {
+    name: string;
+  }[];
+};
+
+export type Certification = {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  credentialUrl?: string;
+  badgeText?: string;
+  badgeBg?: string;
+  logo?: string;
+  logoBg?: string;
+};
+
+export type Portfolio = {
+  profile: Profile;
+  projects: Project[];
+  experience: Experience[];
+  skills: SkillGroup[];
+  certifications: Certification[];
+};
+
+export const portfolio: Portfolio = {
+  profile: {
+    name: "Muhammad Alif Ramadhani",
+    handle: "aliframadhani",
+    title: "Full-Stack Web Developer | Software Developer",
+    bio: "Informatics Engineering fresh graduate (GPA 3.75) focused on Full-Stack Web Development. I build end-to-end applications with React, Node.js, Express.js, Laravel, and FastAPI—backed by MySQL, PostgreSQL/Supabase, and practical AI/NLP integrations.",
+    location: "Bekasi, West Java, Indonesia",
+    technicalHighlights: [
+      "Full-Stack Web Development",
+      "REST API & Clean Architecture",
+      "MySQL & PostgreSQL / Supabase",
+      "AI & Hybrid NLP Integration",
+      "React & Mobile (Expo)",
+    ],
+    website: {
+      label: "github.com/ZeroCG01",
+      href: "https://github.com/ZeroCG01",
+    },
+    github: "https://github.com/ZeroCG01",
+    linkedin: "https://www.linkedin.com/in/muhammadaliframadhani",
+    email: "muhalif1604@gmail.com",
+    avatar: "/avatar.jpg",
+    banner: "/banner-earth.jpg",
+    cvUrl: "/cv.pdf",
+    openToWork: true,
+  },
+
+  projects: [
+    {
+      id: "pelesir-palembang",
+      title: "TanyaKito — Palembang Tourism Mobile App",
+      year: 2026,
+      category: "Mobile & AI Application (Final-Year Project)",
+      featured: true,
+      description:
+        "A cross-platform Palembang tourism mobile app featuring a hybrid chatbot architecture combining local NLP (XLM-RoBERTa), RAG, and LLMs with an Early-Exit Guardrail.",
+      problem:
+        "Tourists visiting Palembang often struggle to find accurate local travel info, culinary recommendations, and reliable guidance without facing high LLM latency, hallucinations, or expensive API usage.",
+      solution:
+        "Built a cross-platform React Native & Expo mobile application powered by a hybrid NLP + RAG + LLM microservice on FastAPI with an Early-Exit Guardrail mechanism.",
+      contribution: [
+        "Architected end-to-end mobile & hybrid AI system from Supabase PostgreSQL schema to FastAPI microservice deployment",
+        "Fine-tuned XLM-RoBERTa for 13-class intent classification (93.51% accuracy) and Named Entity Recognition (96.74% Micro-F1)",
+        "Implemented an Early-Exit Guardrail mechanism reducing response latency to under 100 ms and cutting LLM API costs by up to 60%",
+        "Built cross-platform mobile UI using React Native, Expo Router, and NativeWind",
+      ],
+      technicalDetails: [
+        "Mobile: React Native, Expo, NativeWind",
+        "Backend & AI Microservice: Python, FastAPI, PyTorch, Hugging Face (XLM-RoBERTa), RAG & LLM fallback",
+        "Database & Auth: Supabase (PostgreSQL, Row Level Security)",
+        "Optimization: Early-Exit Guardrail (< 100 ms latency, up to 60% API cost reduction)",
+      ],
+      challenges: [
+        "Fine-tuning XLM-RoBERTa on localized Palembang tourism queries while preserving fast inference speed",
+        "Designing robust out-of-domain guardrails to filter non-tourism prompts before invoking paid LLM APIs",
+      ],
+      outcomes: [
+        "93.51% accuracy across 13 tourism intent classes and 96.74% Micro-F1 score on Named Entity Recognition",
+        "Sub-100 ms guardrail latency and up to 60% reduction in LLM API costs",
+      ],
+      image: {
+        src: "/projects/pelesir-palembang.png",
+        alt: "TanyaKito Palembang Tourism Mobile Application Screenshot",
+        width: 232,
+        height: 477,
+      },
+      stack: [
+        "React Native",
+        "Expo",
+        "Python",
+        "FastAPI",
+        "PyTorch",
+        "Hugging Face",
+        "Supabase",
+      ],
+      liveUrl:
+        "https://drive.google.com/file/d/1DtoFeFzS8LkrJ1z33B_AnhzvFkbvxykr/view?usp=sharing",
+      repoUrl: "https://github.com/ZeroCG01/pelesir-palembang-chatbot",
+    },
+    {
+      id: "noot",
+      title: "Noot — Universal AI Quiz Generator",
+      year: 2026,
+      category: "Full-Stack & AI Web Application",
+      featured: false,
+      description:
+        "A no-login Soft Neo-Brutalism AI quiz web app that turns any study material (30–20,000 chars) into customizable multiple-choice, short-answer, and essay/case quizzes with AI grading, weak-concept remedial drills, and a built-in JavaScript Code Lab.",
+      problem:
+        "Students and self-learners passively re-reading notes or articles rarely test active recall across varied question formats, while most AI study tools lock basic workflows behind sign-up walls or lack targeted remedial follow-ups.",
+      solution:
+        "Built a frictionless, no-login React + Express AI workspace connected to an OpenAI-compatible LLM gateway (9Router/OpenRouter/Groq) that dynamically generates mixed-format quizzes, grades answers with explanations, pinpoints weak concepts, and launches auto-generated remedial quizzes.",
+      contribution: [
+        "Designed and built the Soft Neo-Brutalism React + Vite frontend with zero-login instant onboarding, cross-domain sample materials, and searchable localStorage study history",
+        "Engineered flexible quiz composition (up to 20 questions) across Multiple Choice, Short Answer, and Essay/Case Analysis—automatically switching to a code editor for programming topics",
+        "Implemented the Node.js + Express AI evaluation pipeline supporting OpenAI-compatible gateways (9Router/OpenRouter/Groq) with smart mock fallback, 0–100 scoring, and weak-concept detection",
+        "Added one-click Auto Remedial Quiz generation and a client-side JavaScript Code Lab with Ctrl+Enter execution and AI Code Review",
+      ],
+      technicalDetails: [
+        "Frontend: React, Vite, Soft Neo-Brutalism UI, Client-side JS Code Lab, localStorage History",
+        "Backend: Node.js, Express.js REST API",
+        "AI Integration: OpenAI-compatible API / 9Router gateway (Gemini, Groq, OpenRouter) with smart mock fallback",
+        "Assessment Engine: Multi-format question generation, per-question AI grading (Correct / Partial / Needs Review), weak-concept remedial synthesis",
+      ],
+      challenges: [
+        "Enforcing strict, structured JSON outputs across diverse study domains and mixed question formats while keeping evaluation responses fast and resilient",
+        "Building a safe client-side JavaScript Code Lab with console capture, keyboard shortcuts, and contextual AI code review",
+      ],
+      outcomes: [
+        "Enables instant active-recall practice on any subject up to 20,000 characters without account friction",
+        "Closes the learning loop automatically by turning weak evaluation concepts directly into focused remedial quizzes",
+      ],
+      image: {
+        src: "/projects/noot.svg",
+        alt: "Noot Universal AI Quiz Generator Preview",
+        width: 1200,
+        height: 675,
+      },
+      stack: [
+        "React.js",
+        "Vite",
+        "Node.js",
+        "Express.js",
+        "OpenAI API",
+        "JavaScript",
+      ],
+      repoUrl: "https://github.com/ZeroCG01/Noot",
+    },
+    {
+      id: "gethired",
+      title: "GetHired — Offline-First Mobile Job Tracker",
+      year: 2026,
+      category: "Mobile Application (Offline-First)",
+      featured: false,
+      description:
+        "A fast, 100% offline-first mobile job application tracker built with React Native, Expo, TypeScript, and SQLite—featuring one-tap status updates, visual timelines, custom pipeline stages, duplicate detection, analytics, bilingual UI (ID/EN), and CSV export.",
+      problem:
+        "Job seekers commonly track dozens to hundreds of job applications across LinkedIn, JobStreet, and Glints in desktop spreadsheets, which are awkward to edit on mobile, prone to duplicate entries, and lack quick follow-up visibility.",
+      solution:
+        "Built a private, no-login mobile app backed by local SQLite storage that lets users log an application in under 30 seconds, update pipeline stages with one tap, analyze response rates, and export Excel-ready CSV backups anytime.",
+      contribution: [
+        "Designed and built the offline-first mobile architecture using Expo Router, TypeScript, Zustand, and expo-sqlite",
+        "Implemented one-tap status updates via bottom sheet with chronological status history timelines and 8-color custom pipeline stages",
+        "Added automatic duplicate application detection and an analytics dashboard tracking Response Rate (%) and job source effectiveness",
+        "Built bilingual Indonesian/English support (i18next), Dark/Light themes, and UTF-8 BOM CSV export with native sharing",
+      ],
+      technicalDetails: [
+        "Mobile Framework: React Native, Expo (SDK 58), Expo Router, TypeScript",
+        "Storage & State: expo-sqlite (Local Native SQLite), Zustand, AsyncStorage",
+        "Internationalization & Export: i18next, react-i18next, expo-localization, expo-file-system, expo-sharing",
+        "Build & Distribution: EAS Build (Android APK)",
+      ],
+      challenges: [
+        "Keeping local SQLite queries, custom status palettes, and Zustand state cleanly synchronized with zero perceptible latency",
+        "Generating Excel-compatible UTF-8 BOM CSV exports that open cleanly across mobile spreadsheet apps and WhatsApp/Drive sharing",
+      ],
+      outcomes: [
+        "Sub-30-second job application logging workflow with 100% offline privacy and zero server dependency",
+        "Complete end-to-end job hunt tracking with visual timelines, duplicate prevention, and actionable response-rate analytics",
+      ],
+      image: {
+        src: "/projects/gethired.svg",
+        alt: "GetHired Offline-First Mobile Job Tracker Preview",
+        width: 1200,
+        height: 675,
+      },
+      stack: [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "SQLite",
+        "Zustand",
+        "i18next",
+      ],
+      repoUrl: "https://github.com/ZeroCG01/GetHired",
+    },
+    {
+      id: "pelesir-palembang-web",
+      title: "Pelesir Palembang — Web Tourism & Itinerary Platform",
+      year: 2025,
+      category: "Full-Stack Web Application (Kampus Merdeka)",
+      featured: false,
+      description:
+        "A full-stack Palembang tourism web platform featuring interactive Leaflet + OpenRouteService routing maps, a curated destination catalog (Popular, Recommended, Hidden Gems), an itinerary budget planner, community reviews, and JWT-authenticated user profiles.",
+      problem:
+        "Local and international tourists exploring Palembang often juggle scattered blogs, maps, and ticket notes to plan routes across iconic landmarks, heritage sites, and hidden gems without a unified budget estimator or reliable community reviews.",
+      solution:
+        "Built an end-to-end React 19 & Express.js/MySQL web application integrating interactive geospatial routing (Car, Motorcycle, Walking), structured destination guides, an automatic ticket-cost itinerary planner, favorites, and star-rating reviews.",
+      contribution: [
+        "Built the responsive frontend using React 19, Vite 7, Tailwind CSS v4, React Router v7, and Redux Toolkit",
+        "Integrated interactive Leaflet & OpenStreetMap maps with Geolocation, multi-mode routing via OpenRouteService API, and real-time route simulation",
+        "Designed and implemented RESTful APIs with Express.js 5 and MySQL covering JWT + bcrypt authentication, Multer avatar uploads, favorites, itinerary CRUD, and reviews",
+        "Developed the Rencana Pelesir itinerary planner with automatic entry-ticket budget calculation and star-rating breakdown summaries",
+      ],
+      technicalDetails: [
+        "Frontend: React 19, Vite 7, Tailwind CSS v4, React Router v7, Redux Toolkit, Axios, Lucide React",
+        "Maps & Geospatial: Leaflet, OpenStreetMap, OpenRouteService API (Car / Motorcycle / Walking)",
+        "Backend & Database: Node.js, Express.js 5, MySQL (mysql2/promise), JWT, Bcryptjs, Multer",
+        "API Modules: /api/signup, /api/login, /api/profile, /api/favorites, /api/itinerary, /api/reviews",
+      ],
+      challenges: [
+        "Synchronizing interactive Leaflet map markers, live geolocation, and multi-mode OpenRouteService polylines smoothly with destination catalog navigation",
+        "Structuring normalized relational MySQL schemas (profile, favorites, reviews, itinerary) with cascading deletes and secure Bearer JWT middleware",
+      ],
+      outcomes: [
+        "Delivered a complete full-stack Massive Project web platform for Kampus Merdeka (Infinite Learning) promoting Palembang digital tourism",
+        "Unified interactive navigation, itinerary cost estimation, bookmarking, and community feedback into one seamless web experience",
+      ],
+      image: {
+        src: "/projects/pelesir-palembang-web.svg",
+        alt: "Pelesir Palembang Web Tourism and Itinerary Platform Preview",
+        width: 1200,
+        height: 675,
+      },
+      stack: [
+        "React.js",
+        "Tailwind CSS",
+        "Redux Toolkit",
+        "Leaflet",
+        "Node.js",
+        "Express.js",
+        "MySQL",
+      ],
+      repoUrl: "https://github.com/ZeroCG01/pelesir-palembang-web",
+    },
+    {
+      id: "servora",
+      title: "Servora — Restaurant Order & Kitchen Management",
+      year: 2026,
+      category: "Full-Stack Web Application",
+      featured: false,
+      description:
+        "Restaurant order management web app streamlining waiter-to-kitchen communication via category-based order routing, real-time notifications, Dine-in/Takeaway/PO workflows, and sales reporting.",
+      image: {
+        src: "/projects/inventory-system.svg",
+        alt: "Servora Restaurant Order & Kitchen Management Preview",
+        width: 1200,
+        height: 675,
+      },
+      stack: ["React.js", "PHP", "Laravel", "MySQL", "Tailwind CSS"],
+      repoUrl: "https://github.com/ZeroCG01",
+    },
+    {
+      id: "gizgoat",
+      title: "GizGOAT — AI-Powered Health Tracker",
+      year: 2026,
+      category: "Full-Stack & AI Web App (Capstone)",
+      featured: false,
+      description:
+        "Web platform for tracking calorie intake, BMI, physical activity, and sleep quality with personalized, data-driven AI recommendations.",
+      image: {
+        src: "/projects/docuquery.svg",
+        alt: "GizGOAT AI-Powered Health Tracker Preview",
+        width: 1200,
+        height: 675,
+      },
+      stack: ["React.js", "Node.js", "Express.js", "Tailwind CSS", "Supabase"],
+      liveUrl: "https://gizgoat.vercel.app",
+      repoUrl: "https://github.com/ZeroCG01",
+    },
+  ],
+
+  experience: [
+    {
+      id: "exp-dbs",
+      organization: "Coding Camp by DBS Foundation",
+      role: "Full-Stack Web Developer",
+      kind: "training",
+      employmentType: "Cohort",
+      start: "02.2026",
+      end: "07.2026",
+      duration: "6m",
+      badgeColor: "from-red-500 to-rose-600",
+      logo: "/Logo coding camp.png",
+      logoBg: "bg-white",
+      description:
+        "Completed an industry-oriented Full-Stack Web Development program building React & Node.js applications, culminating in GizGOAT (gizgoat.vercel.app) as the AI-powered capstone project.",
+      highlights: [
+        "Completed an industry-oriented training program focused on Full-Stack Web Development.",
+        "Built multiple frontend and backend projects using React and Node.js following industry practices.",
+        "Completed GizGOAT, an AI-powered health-tracking web application (gizgoat.vercel.app), as a capstone project.",
+      ],
+    },
+    {
+      id: "exp-infinite",
+      organization: "Infinite Learning",
+      role: "Full-Stack Web Developer & UI/UX Designer",
+      kind: "work",
+      employmentType: "Kampus Merdeka",
+      start: "08.2025",
+      end: "12.2025",
+      duration: "5m",
+      badgeColor: "from-sky-500 to-indigo-600",
+      logo: "/Logo Infinite Learning.png",
+      logoBg: "bg-black",
+      description:
+        "Developed an end-to-end tourism web application covering UI/UX design, React frontend, Node.js & Express.js REST APIs, and MySQL database integration.",
+      highlights: [
+        "Developed an end-to-end tourism web application covering both frontend and backend development using React, Node.js, and Express.js.",
+        "Designed REST APIs, managed MySQL databases, and integrated frontend interfaces with backend services.",
+        "Used Git for version control and collaborated with team members throughout the development workflow.",
+      ],
+    },
+    {
+      id: "exp-uin",
+      organization: "UIN Syarif Hidayatullah Jakarta",
+      role: "Bachelor's Degree in Informatics Engineering",
+      kind: "education",
+      employmentType: "Education",
+      start: "2022",
+      end: "2026",
+      duration: "GPA 3.75",
+      badgeColor: "from-emerald-500 to-teal-600",
+      logo: "/Logo_UIN.webp",
+      logoBg: "bg-white",
+      description:
+        "Thesis: Development of a Mobile Tourism Application Featuring a Hybrid NLP and LLM-Based Chatbot with a Guardrail Mechanism: A Case Study of Palembang City.",
+      highlights: [
+        "Graduated with a GPA of 3.75 / 4.00 in Informatics Engineering.",
+        "Final-Year Thesis focused on Hybrid NLP (XLM-RoBERTa) + RAG/LLM conversational systems with Early-Exit Guardrails.",
+      ],
+    },
+  ],
+
+  skills: [
+    {
+      group: "Programming Languages",
+      skills: [
+        { name: "JavaScript" },
+        { name: "Python" },
+        { name: "PHP" },
+        { name: "SQL" },
+      ],
+    },
+    {
+      group: "Frontend Development",
+      skills: [
+        { name: "React.js" },
+        { name: "HTML" },
+        { name: "CSS" },
+        { name: "Tailwind CSS" },
+        { name: "Responsive Design" },
+      ],
+    },
+    {
+      group: "Backend Development",
+      skills: [
+        { name: "Node.js" },
+        { name: "Express.js" },
+        { name: "Laravel" },
+        { name: "FastAPI" },
+        { name: "REST API Development" },
+      ],
+    },
+    {
+      group: "Database & Storage",
+      skills: [
+        { name: "MySQL" },
+        { name: "PostgreSQL" },
+        { name: "Supabase" },
+      ],
+    },
+    {
+      group: "AI & Machine Learning",
+      skills: [
+        { name: "PyTorch" },
+        { name: "Hugging Face" },
+        { name: "XLM-RoBERTa" },
+        { name: "RAG & LLMs" },
+        { name: "NLP Guardrails" },
+      ],
+    },
+    {
+      group: "DevOps & Tools",
+      skills: [
+        { name: "Git" },
+        { name: "Clean Architecture" },
+        { name: "API Integration" },
+        { name: "Zustand" },
+        { name: "Expo" },
+      ],
+    },
+  ],
+
+  certifications: [
+    {
+      id: "cert-dbs",
+      title: "Full-Stack Web Development Cohort",
+      issuer: "Coding Camp by DBS Foundation",
+      date: "20.07.2026",
+      credentialUrl: "https://www.linkedin.com/in/muhammadaliframadhani",
+      badgeText: "DBS",
+      badgeBg: "bg-white text-red-600",
+      logo: "/Logo coding camp.png",
+      logoBg: "bg-white",
+    },
+    {
+      id: "cert-infinite",
+      title: "Full-Stack Web Development & UI/UX Design",
+      issuer: "Kampus Merdeka Mandiri — Infinite Learning",
+      date: "15.12.2025",
+      credentialUrl: "https://www.linkedin.com/in/muhammadaliframadhani",
+      badgeText: "IL",
+      badgeBg: "bg-white text-sky-600",
+      logo: "/Logo Infinite Learning.png",
+      logoBg: "bg-black",
+    },
+    {
+      id: "cert-dummy-1",
+      title: "Back-End Development & REST API Fundamentals (Dummy)",
+      issuer: "Dicoding Indonesia",
+      date: "10.05.2025",
+      credentialUrl: "https://www.linkedin.com/in/muhammadaliframadhani",
+      badgeText: "DC",
+      badgeBg: "bg-white text-zinc-900",
+    },
+    {
+      id: "cert-dummy-2",
+      title: "Applied Machine Learning & NLP Foundations (Dummy)",
+      issuer: "Hugging Face / Online Course",
+      date: "02.02.2025",
+      credentialUrl: "https://www.linkedin.com/in/muhammadaliframadhani",
+      badgeText: "HF",
+      badgeBg: "bg-white text-amber-600",
+    },
+  ],
+};

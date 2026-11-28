@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="pwBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140D0A"/>
+      <stop offset="55%" stop-color="#181210"/>
+      <stop offset="100%" stop-color="#0C1018"/>
+    </linearGradient>
+    <radialGradient id="orangeGlow" cx="22%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Dark Obsidian + Pelesir Orange Backdrop -->
+  <rect width="1200" height="675" rx="16" fill="url(#pwBg)"/>
+  <rect width="1200" height="675" rx="16" fill="url(#orangeGlow)"/>
+
+  <!-- Browser Window Top Bar -->
+  <rect x="44" y="38" width="1112" height="62" rx="14" fill="#1C1917" stroke="#292524" stroke-width="1.5"/>
+  <circle cx="76" cy="69" r="6.5" fill="#EF4444"/>
+  <circle cx="98" cy="69" r="6.5" fill="#F59E0B"/>
+  <circle cx="120" cy="69" r="6.5" fill="#22C55E"/>
+
+  <!-- Brand Mark & URL Pill -->
+  <rect x="150" y="51" width="380" height="36" rx="10" fill="#0F0D0C" stroke="#292524" stroke-width="1"/>
+  <circle cx="172" cy="69" r="7" fill="#F97316"/>
+  <text x="190" y="74" font-family="'Courier New', monospace" font-size="13.5" fill="#E7E5E4">pelesir-palembang.web / explore</text>
+
+  <!-- Category Pills -->
+  <rect x="816" y="53" width="96" height="32" rx="16" fill="#F97316" fill-opacity="0.18" stroke="#F97316" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="840" y="73" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FDBA74">Populer</text>
+  <rect x="922" y="53" width="112" height="32" rx="16" fill="#292524"/>
+  <text x="940" y="73" font-family="Inter, sans-serif" font-size="12" fill="#D6D3D1">Hidden Gem</text>
+  <rect x="1044" y="53" width="92" height="32" rx="16" fill="#292524"/>
+  <text x="1062" y="73" font-family="Inter, sans-serif" font-size="12" fill="#D6D3D1">Itinerary</text>
+
+  <!-- Left Panel: Interactive Leaflet + OpenRouteService Map -->
+  <rect x="44" y="122" width="676" height="512" rx="16" fill="#0F172A" stroke="#292524" stroke-width="1.5"/>
+
+  <!-- Stylized Musi River & Map Grid -->
+  <g stroke="#1E293B" stroke-width="1" stroke-opacity="0.65">
+    <line x1="44" y1="220" x2="720" y2="220"/>
+    <line x1="44" y1="330" x2="720" y2="330"/>
+    <line x1="44" y1="440" x2="720" y2="440"/>
+    <line x1="44" y1="550" x2="720" y2="550"/>
+    <line x1="180" y1="122" x2="180" y2="634"/>
+    <line x1="340" y1="122" x2="340" y2="634"/>
+    <line x1="500" y1="122" x2="500" y2="634"/>
+  </g>
+  <path d="M44 430 C 210 385, 360 475, 535 410 C 620 378, 675 395, 720 372 L 720 448 C 660 470, 600 452, 520 482 C 350 546, 200 462, 44 504 Z" fill="#0C4A6E" fill-opacity="0.45"/>
+
+  <!-- Map Header Overlay -->
+  <rect x="68" y="144" width="406" height="54" rx="12" fill="#0B1120" fill-opacity="0.92" stroke="#334155" stroke-width="1"/>
+  <text x="86" y="168" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">Interactive Palembang Route Map</text>
+  <text x="86" y="187" font-family="'Courier New', monospace" font-size="11.5" fill="#94A3B8">Leaflet · OpenStreetMap · OpenRouteService</text>
+
+  <!-- Transport Mode Selector Overlay -->
+  <rect x="492" y="144" width="204" height="36" rx="10" fill="#0B1120" fill-opacity="0.92" stroke="#334155" stroke-width="1"/>
+  <rect x="498" y="149" width="60" height="26" rx="7" fill="#F97316"/>
+  <text x="513" y="166" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Car</text>
+  <text x="574" y="166" font-family="Inter, sans-serif" font-size="11.5" fill="#94A3B8">Moto</text>
+  <text x="634" y="166" font-family="Inter, sans-serif" font-size="11.5" fill="#94A3B8">Walk</text>
+
+  <!-- Route Polyline Between Landmarks -->
+  <path d="M175 360 Q 285 275 375 340 T 578 278" fill="none" stroke="#F97316" stroke-width="4" stroke-dasharray="10,7" stroke-linecap="round"/>
+
+  <!-- Landmark Pin 1: Ampera Bridge -->
+  <circle cx="175" cy="360" r="14" fill="#F97316" fill-opacity="0.25"/>
+  <circle cx="175" cy="360" r="7.5" fill="#F97316" stroke="#FFF7ED" stroke-width="2.5"/>
+  <rect x="108" y="382" width="146" height="30" rx="8" fill="#1C1917" stroke="#F97316" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="122" y="401" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F8FAFC">Jembatan Ampera</text>
+
+  <!-- Landmark Pin 2: Benteng Kuto Besak -->
+  <circle cx="375" cy="340" r="13" fill="#38BDF8" fill-opacity="0.25"/>
+  <circle cx="375" cy="340" r="7" fill="#38BDF8" stroke="#F0F9FF" stroke-width="2.5"/>
+  <rect x="304" y="362" width="154" height="30" rx="8" fill="#1C1917" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="318" y="381" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E0F2FE">Benteng Kuto Besak</text>
+
+  <!-- Landmark Pin 3: Pulau Kemaro -->
+  <circle cx="578" cy="278" r="13" fill="#22C55E" fill-opacity="0.25"/>
+  <circle cx="578" cy="278" r="7" fill="#22C55E" stroke="#F0FDF4" stroke-width="2.5"/>
+  <rect x="512" y="234" width="128" height="30" rx="8" fill="#1C1917" stroke="#22C55E" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="530" y="253" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#DCFCE7">Pulau Kemaro</text>
+
+  <!-- Bottom Route Info Strip -->
+  <rect x="68" y="548" width="628" height="64" rx="12" fill="#0B1120" fill-opacity="0.94" stroke="#334155" stroke-width="1"/>
+  <text x="90" y="575" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">3 Stops · 11.4 km · Est. 24 min (Car)</text>
+  <text x="90" y="596" font-family="'Courier New', monospace" font-size="11.5" fill="#94A3B8">Live Geolocation + Animated Route Simulation Active</text>
+  <rect x="564" y="563" width="114" height="34" rx="8" fill="url(#orangeGrad)"/>
+  <text x="583" y="585" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Start Route</text>
+
+  <!-- Right Panel: Itinerary Planner + Community Ratings -->
+  <rect x="742" y="122" width="414" height="512" rx="16" fill="#171412" stroke="#292524" stroke-width="1.5"/>
+
+  <text x="768" y="162" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#FAFAF9">Rencana Pelesir</text>
+  <text x="768" y="182" font-family="Inter, sans-serif" font-size="12" fill="#A8A29E">Itinerary Planner &amp; Automatic Ticket Estimator</text>
+
+  <!-- Itinerary Items -->
+  <rect x="768" y="202" width="362" height="58" rx="10" fill="#211D1B" stroke="#292524" stroke-width="1"/>
+  <text x="786" y="227" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#F5F5F4">Museum Sultan Mahmud Badaruddin II</text>
+  <text x="786" y="246" font-family="'Courier New', monospace" font-size="11.5" fill="#FDBA74">Ticket: Rp 5.000 · History</text>
+
+  <rect x="768" y="272" width="362" height="58" rx="10" fill="#211D1B" stroke="#292524" stroke-width="1"/>
+  <text x="786" y="297" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#F5F5F4">Al-Quran Al-Akbar Palembang</text>
+  <text x="786" y="316" font-family="'Courier New', monospace" font-size="11.5" fill="#FDBA74">Ticket: Rp 20.000 · Religious</text>
+
+  <rect x="768" y="342" width="362" height="58" rx="10" fill="#211D1B" stroke="#292524" stroke-width="1"/>
+  <text x="786" y="367" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#F5F5F4">Kampung Kapitan &amp; Kuliner 26 Ilir</text>
+  <text x="786" y="386" font-family="'Courier New', monospace" font-size="11.5" fill="#86EFAC">Ticket: Free · Hidden Gem</text>
+
+  <!-- Total Budget Summary -->
+  <rect x="768" y="416" width="362" height="62" rx="12" fill="#2A160B" stroke="#F97316" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="786" y="441" font-family="Inter, sans-serif" font-size="11.5" fill="#FDBA74">Estimated Total Entry Budget</text>
+  <text x="786" y="465" font-family="'Courier New', monospace" font-size="20" font-weight="700" fill="#FFFFFF">Rp 25.000</text>
+  <text x="1032" y="454" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FDBA74">★ 4.8 (128)</text>
+
+  <!-- Tech Stack Footer Badge -->
+  <rect x="768" y="498" width="362" height="114" rx="12" fill="#110F0E" stroke="#292524" stroke-width="1"/>
+  <text x="786" y="525" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#E7E5E4">Full-Stack Architecture</text>
+  <text x="786" y="550" font-family="'Courier New', monospace" font-size="11.5" fill="#FDBA74">React 19 · Vite 7 · Tailwind v4 · Redux</text>
+  <text x="786" y="572" font-family="'Courier New', monospace" font-size="11.5" fill="#94A3B8">Node.js · Express 5 · MySQL · JWT Auth</text>
+  <text x="786" y="594" font-family="Inter, sans-serif" font-size="11.5" fill="#78716C">REST API · Multer Upload · Leaflet Maps</text>
+</svg>
