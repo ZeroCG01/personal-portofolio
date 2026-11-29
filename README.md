@@ -1,39 +1,39 @@
-# 🚀 X (Twitter) Profile-Inspired Developer Portfolio
+# Personal Portfolio — Muhammad Alif Ramadhani
 
-Website portofolio pribadi modern satu halaman (*single-page*) dengan desain terinspirasi dari layout profil X (Twitter) dalam mode gelap (pure `#000000`).
+Website portofolio pribadi **Muhammad Alif Ramadhani** (*Full-Stack Web Developer | Software Developer*) yang dibangun dengan **Next.js 15**, **TypeScript**, dan **Tailwind CSS v4**.
 
-Dirancang khusus untuk memposisikan pemilik sebagai **Software Engineer (Generalist)** dengan spesialisasi:
-> `Full Stack Development · Backend Systems · AI Integration`
+🌐 **Live Website:** [aliframadhani.vercel.app](https://aliframadhani.vercel.app)
+
+> **Design Inspiration & Credit:**  
+> Desain visual, struktur layout kolom tunggal (*starfield canvas*, *pixel earth banner*, navigasi tab minimalis, *footer social hover cards*, serta *parallel right-side AI chat panel*) pada portofolio ini **terinspirasi dari karya [Firdaus Khotibul Zickrian (zickrian.dev)](https://www.zickrian.dev/)** ([GitHub @zickrian](https://github.com/zickrian)).  
+> Aksen garis gelombang halus (*flowing silk threads*) di dalam panel chat terinspirasi dari [zeiniahporto.vercel.app](https://zeiniahporto.vercel.app/).
 
 ---
 
 ## ✨ Fitur Utama
 
-- **Single Column Architecture**: Kolom tengah presisi selebar maksimal `600px` dengan border halus `#2F3336` seperti profil mobile & desktop X.
-- **Pure Dark Mode System**: Palet warna konsisten (`#000000`, surface `#16181C`, accent `#1D9BF0`, text `#E7E9EA`).
-- **Sticky App Bar & Profile Header**: Nama profil, total projects dinamis, matrix code banner, overlap avatar, status *Open to Work*, dan tombol aksi *Download CV* & *Hire Me*.
-- **Sticky 4-Tab Navigation**: Projects, Experience, Skills, dan Contact dengan *scroll-spy* otomatis menggunakan `IntersectionObserver` & URL hash sync.
-- **Tweet-Style Project Cards**:
-  - **Featured Project** (*Pelesir Palembang*) dengan badge penekanan dan accordion teknis lengkap (*Problem & Solution, Contribution, Architecture, Challenges, Outcomes*).
-  - Tautan aktif untuk **Live Demo**, **GitHub**, dan **Share** (Web Share API & fallback Clipboard).
-- **Categorized Experience Timeline**: Pemisahan jelas antara *Professional Experience*, *Education & Training*, dan *Leadership & Activities* dengan garis vertikal timeline.
-- **6-Category Technical Arsenal**: Pengelompokan skill ke dalam chip pill tanpa persentase palsu.
-- **X-Styled Contact Form**: Form inquiry interaktif bergaya tweet compose box dengan validasi React Hook Form + Zod, honeypot anti-spam, distributed rate limiting, dan fallback email direct `mailto:`.
-- **SEO & Social Optimization**: Open Graph tags, Twitter card, dynamic `sitemap.xml`, `robots.txt`, dan JSON-LD schema (Person).
+- **Minimalist Single-Column Architecture (`680px`):** Tampilan gelap modern (`#0a0a0a`) dengan latar belakang *outer space starfield* & bintang jatuh animatif ([SpaceBackground.tsx](components/SpaceBackground.tsx)) serta banner planet bumi *pixel-art* berotasi ([PixelEarthBanner.tsx](components/PixelEarthBanner.tsx)).
+- **Parallel Right-Side AI Portfolio Chatbot (Gemini):**
+  - Panel chat transparan di sisi kanan yang memanfaatkan ruang kosong tanpa menggeser kolom utama, sehingga pengunjung dapat menjelajahi tab **Home** dan **Projects** secara paralel sambil mengobrol.
+  - Ditenagai **Google Gemini API** (`gemini-2.5-flash`) dengan persona orang pertama berbasis data portofolio & CV asli, *topic guardrail*, deteksi otomatis Bahasa Indonesia / English, *rate limiting* per IP, serta *smart local fallback*.
+- **Interactive Experience, Education & Certifications:** Timeline pengalaman (*Coding Camp by DBS Foundation*, *Infinite Learning*) dan pendidikan (*UIN Syarif Hidayatullah Jakarta*) lengkap dengan logo organisasi serta detail yang dapat dibuka-tutup.
+- **Projects Showcase & Detail Pages:** Menampilkan 6 proyek utama (*TanyaKito*, *Noot*, *GetHired*, *Pelesir Palembang Web*, *Servora*, *GizGOAT*) dengan *smooth accordion "Show more"* di tab Home, grid 2 kolom di tab `/projects`, dan halaman studi kasus lengkap di `/projects/[id]`.
+- **Live GitHub Contributions Graph:** Grafik aktivitas kontribusi GitHub real-time (`@ZeroCG01`) bergaya monokrom.
+- **Interactive Footer Social Hover Cards:** Pop-up kartu profil unik khas masing-masing platform saat link footer di-hover (**GitHub** dengan heatmap hijau live, **LinkedIn**, **Email** dengan tombol copy instan, dan **Resume PDF preview**).
+- **Sound Effects & Light/Dark Theme Switcher:** Pengaturan preferensi tema & efek suara klik halus yang tersimpan di `localStorage`.
+- **SEO & Metadata Ready:** Open Graph, Twitter Card, JSON-LD `Person` schema, dynamic `sitemap.xml`, dan `robots.txt`.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
-- **Language**: TypeScript (Strict Mode)
-- **Styling**: Tailwind CSS v4 dengan Design Tokens
-- **Icons**: Lucide React & Custom SVG Brand Icons
-- **Form Management**: React Hook Form
-- **Validation**: Zod (Client & Server)
-- **Email Service**: Resend (dengan Fallback Dev Mock Mode)
-- **Rate Limiting**: Upstash Redis (dengan Fallback In-Memory)
-- **Deployment Target**: Vercel
+- **Framework:** Next.js 15 (App Router) + React 19
+- **Language:** TypeScript (Strict Mode)
+- **Styling:** Tailwind CSS v4
+- **Icons:** Lucide React & Custom SVG Brand Icons
+- **AI Chatbot:** Google Gemini REST API (`gemini-2.5-flash`) + Local Fallback
+- **Validation & Rate Limiting:** Zod + Upstash Redis / In-Memory Fallback
+- **Deployment:** Vercel
 
 ---
 
@@ -41,115 +41,68 @@ Dirancang khusus untuk memposisikan pemilik sebagai **Software Engineer (General
 
 ```text
 ├── app/
-│   ├── layout.tsx           # Root layout, Google Font Inter, metadata & JSON-LD
-│   ├── page.tsx             # Main page (Server Component)
-│   ├── globals.css          # Design tokens & CSS variables
-│   ├── sitemap.ts           # Dynamic sitemap generator
-│   ├── robots.ts            # Robots.txt generator
+│   ├── layout.tsx                      # Root layout, SpaceBackground, ChatProvider & metadata
+│   ├── page.tsx                        # Home overview (Experience, Education, Projects, Stack, Certs)
+│   ├── projects/
+│   │   ├── page.tsx                    # Projects 2-column grid
+│   │   └── [id]/page.tsx               # Project case study detail page
+│   ├── chat/page.tsx                   # Standalone Chat page route
+│   ├── contact/page.tsx                # Redirect otomatis ke /chat
 │   └── api/
-│       └── contact/
-│           └── route.ts     # Route handler POST /api/contact (rate-limited)
+│       ├── chat/route.ts               # POST /api/chat (Gemini AI + guardrail + rate limit)
+│       ├── github-contributions/route.ts # GET live GitHub contributions & profile stats
+│       └── contact/route.ts            # POST /api/contact
 ├── components/
-│   ├── TopBar.tsx           # Sticky top header
-│   ├── ProfileHeader.tsx    # Banner, avatar, bio & CTA buttons
-│   ├── TabBar.tsx           # Sticky tabs with scroll-spy
-│   ├── ProjectsSection.tsx  # Project list container
-│   ├── FeaturedProject.tsx  # Expandable featured project card
-│   ├── ProjectCard.tsx      # Tweet-style project card
-│   ├── ExperienceSection.tsx# 3-tier experience timeline
-│   ├── ExperienceItem.tsx   # Single experience entry
-│   ├── SkillsSection.tsx    # 6 skill categories container
-│   ├── SkillGroup.tsx       # Skill category group
-│   ├── ContactSection.tsx   # Interactive tweet compose form
-│   └── ui/
-│       ├── Button.tsx       # Pill button variants
-│       ├── Chip.tsx         # Tech tags
-│       ├── Toast.tsx        # Share/copy feedback notification
-│       ├── Icons.tsx        # GitHub & LinkedIn SVGs
-│       └── SectionHeading.tsx # Pinned style section headers
+│   ├── ChatProvider.tsx                # State persisten panel Chat paralel antar tab
+│   ├── ChatSidePanel.tsx               # Panel AI Chat transparan sisi kanan + silk threads canvas
+│   ├── PixelEarthBanner.tsx            # Banner Bumi pixel-art berotasi & satelit
+│   ├── SpaceBackground.tsx             # Starfield & shooting stars canvas
+│   ├── ProfileHeader.tsx               # Avatar, bio, social icons & CV download
+│   ├── TabBar.tsx                      # Navigasi Home, Projects, Chat toggle & Settings
+│   ├── HomeSummary.tsx                 # Konten utama Home dengan accordion Projects & Certs
+│   ├── GitHubContributions.tsx         # Grafik kontribusi GitHub live
+│   ├── Footer.tsx & FooterHoverCard.tsx# Footer dengan social preview cards interaktif
 ├── content/
-│   └── portfolio.ts         # Single Source of Truth untuk seluruh data
+│   └── portfolio.ts                    # Single Source of Truth data profil, proyek, pengalaman & skill
 ├── lib/
-│   ├── schema.ts            # Zod validation schema
-│   ├── rateLimit.ts         # Distributed rate limiting (Upstash / Memory)
-│   ├── email.ts             # Email dispatch logic (Resend / Mock)
-│   └── utils.ts             # Tailwind class merge helper
-└── public/
-    ├── cv.pdf               # Resume/CV file
-    ├── avatar.svg           # Profile photo
-    ├── banner.svg           # Profile banner
-    └── projects/            # Project preview visuals
+│   ├── chatContext.ts                  # System prompt orang pertama + guardrail + local fallback
+│   ├── rateLimit.ts                    # Rate limiter (Upstash Redis / In-Memory)
+│   └── sound.ts                        # Subtle UI click sound effects
+└── public/                             # Avatar, logo organisasi, preview proyek & CV PDF
 ```
 
 ---
 
-## 🚀 Memulai Proyek (Local Development)
+## 🚀 Local Development
 
-### 1. Clone & Install Dependencies
+### 1. Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. Konfigurasi Environment Variables (Opsional untuk Dev)
-Salin `.env.example` ke `.env.local`:
+### 2. Konfigurasi Environment Variables
+Salin `.env.example` menjadi `.env.local`:
 ```bash
 cp .env.example .env.local
 ```
 
-> **Catatan Pengembang**:
-> Jika `RESEND_API_KEY` atau `UPSTASH_*` dikosongkan saat development lokal, aplikasi **tetap berjalan mulus**. Endpoint contact form otomatis masuk ke **Mock Mode** (menampilkan log di terminal console dan mengembalikan status sukses ke UI).
+Isi konfigurasi yang dibutuhkan:
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+> Jika `GEMINI_API_KEY` kosong saat development lokal, AI Chatbot tetap berfungsi menggunakan *smart local fallback* berbasis data di `content/portfolio.ts`.
 
-### 3. Jalankan Development Server
+### 3. Jalankan Server Lokal
 ```bash
 npm run dev
 ```
 Buka [http://localhost:3000](http://localhost:3000) di browser Anda.
 
-### 4. Typecheck & Build
-```bash
-npm run typecheck
-npm run build
-```
-
 ---
 
-## ✍️ Cara Mengubah Data Portofolio
+## 🙌 Credits & Inspiration
 
-Semua konten profil, daftar proyek, pengalaman, dan skill tersentralisasi di satu file:
-👉 **`content/portfolio.ts`**
-
-Anda cukup mengedit file tersebut:
-1. **Profil**: Ubah `name`, `handle`, `bio`, `location`, `github`, `linkedin`, `email`.
-2. **Proyek**: Tambah atau modifikasi array `projects`. Set salah satu dengan `featured: true` untuk dijadikan proyek unggulan.
-3. **Pengalaman**: Tambah ke array `experience` dengan jenis `work`, `education`, `training`, atau `leadership`.
-4. **Skills**: Sesuaikan daftar teknologi di bawah 6 kategori yang ada.
-5. **Aset Gambar & CV**: Letakkan file asli Anda di folder `public/`:
-   - `public/avatar.png` atau `.svg`
-   - `public/banner.png` atau `.svg`
-   - `public/cv.pdf`
-   - `public/projects/*.png` atau `.svg`
-
----
-
-## 🌐 Panduan Deployment ke Vercel
-
-1. Buat repository baru di GitHub dan push project ini:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial X-inspired portfolio"
-   git branch -M main
-   git remote add origin https://github.com/<username>/<repo-name>.git
-   git push -u origin main
-   ```
-2. Buka [Vercel Dashboard](https://vercel.com) dan pilih **Add New Project**.
-3. Import repository GitHub Anda.
-4. Di bagian **Environment Variables**, tambahkan:
-   - `NEXT_PUBLIC_SITE_URL`: URL Vercel Anda (misal: `https://portfolio-alif.vercel.app`)
-   - `RESEND_API_KEY`: API Key dari [Resend](https://resend.com) (jika ingin mengirim email live)
-   - `CONTACT_TO_EMAIL`: Alamat email Anda penerima pesan
-   - `CONTACT_FROM_EMAIL`: Alamat email terverifikasi Resend
-   - `UPSTASH_REDIS_REST_URL`: (Opsional) URL database Redis dari [Upstash](https://upstash.com)
-   - `UPSTASH_REDIS_REST_TOKEN`: (Opsional) Token database Redis Upstash
-5. Klik **Deploy**!
-
+- **Primary Design Inspiration:** [Firdaus Khotibul Zickrian](https://www.zickrian.dev/) ([@zickrian](https://github.com/zickrian)) — atas konsep estetika portofolio luar angkasa minimalis, *footer hover cards*, dan *parallel side-panel chat*.
+- **Chat Thread Wave Accent:** [zeiniahporto.vercel.app](https://zeiniahporto.vercel.app/) — inspirasi efek garis gelombang tipis di dalam panel chat.
