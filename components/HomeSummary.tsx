@@ -14,6 +14,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import { GitHubContributions } from "./GitHubContributions";
+import { SectionMascot } from "./SectionMascot";
 
 export interface HomeSummaryProps {
   portfolio: Portfolio;
@@ -183,21 +184,28 @@ export function HomeSummary({ portfolio }: HomeSummaryProps) {
 
   return (
     <div>
-      {/* Thin transparent starfield spacer strip right below TabBar (matches zickrian.dev) */}
+      {/* Starfield spacer strip right below TabBar — extra headroom keeps Experience Astro-Wolf fully visible when jumping */}
       <div
-        className="h-6 w-full bg-transparent border-b border-white/[0.08]"
+        className="h-10 sm:h-12 w-full bg-transparent border-b border-white/[0.08]"
         aria-hidden="true"
       />
 
       {/* 1. Experience Section (Work & Training only) */}
-      <section className="bg-[#0a0a0a]" aria-labelledby="home-experience">
-        <div className="px-5 sm:px-6 pt-5 pb-3.5 border-b border-white/[0.08]">
+      <section className="relative bg-[#0a0a0a]" aria-labelledby="home-experience">
+        <div className="relative px-5 sm:px-6 pt-5 pb-3.5 border-b border-white/[0.08]">
           <h2
             id="home-experience"
             className="text-[28px] sm:text-[31px] font-bold tracking-tight text-white leading-tight"
           >
             Experience
           </h2>
+          <div className="absolute right-3 sm:right-5 bottom-0 z-30">
+            <SectionMascot
+              idleSrc="/mascots/experience-idle.webp"
+              clickSrc="/mascots/experience-click.webp"
+              alt="Astro-Wolf coding with a holographic laptop"
+            />
+          </div>
         </div>
 
         <div className="divide-y divide-white/[0.08]">
@@ -213,12 +221,20 @@ export function HomeSummary({ portfolio }: HomeSummaryProps) {
             aria-hidden="true"
           />
 
-          {/* 2. Separate Education Section (same visual design as Experience) */}
-          <section className="bg-[#0a0a0a]" aria-labelledby="home-education">
-            <div className="px-5 sm:px-6 pt-5 pb-3.5 border-b border-white/[0.08]">
+          {/* 2. Separate Education Section (mascot brought forward on LEFT facing right) */}
+          <section className="relative bg-[#0a0a0a]" aria-labelledby="home-education">
+            <div className="relative px-5 sm:px-6 pt-5 pb-3.5 border-b border-white/[0.08]">
+              <div className="absolute left-3 sm:left-4 bottom-0 z-30">
+                <SectionMascot
+                  idleSrc="/mascots/education-idle.webp"
+                  clickSrc="/mascots/education-click.webp"
+                  alt="Astro-Wolf wearing a graduation cap with diploma"
+                  side="left"
+                />
+              </div>
               <h2
                 id="home-education"
-                className="text-[28px] sm:text-[31px] font-bold tracking-tight text-white leading-tight"
+                className="pl-[102px] sm:pl-[122px] text-[28px] sm:text-[31px] font-bold tracking-tight text-white leading-tight"
               >
                 Education
               </h2>
@@ -237,15 +253,22 @@ export function HomeSummary({ portfolio }: HomeSummaryProps) {
         aria-hidden="true"
       />
 
-      {/* 3. Projects Compact List (exact zickrian.dev Home style — detailed cards live on /projects) */}
-      <section className="bg-[#0a0a0a]" aria-labelledby="home-projects">
-        <div className="px-5 sm:px-6 pt-5 pb-3.5 border-b border-white/[0.08]">
+      {/* 3. Projects Compact List (mascot brought forward on RIGHT facing left) */}
+      <section className="relative bg-[#0a0a0a]" aria-labelledby="home-projects">
+        <div className="relative px-5 sm:px-6 pt-5 pb-3.5 border-b border-white/[0.08]">
           <h2
             id="home-projects"
             className="text-[28px] sm:text-[31px] font-bold tracking-tight text-white leading-tight"
           >
             Projects
           </h2>
+          <div className="absolute right-3 sm:right-5 bottom-0 z-30">
+            <SectionMascot
+              idleSrc="/mascots/projects-idle.webp"
+              clickSrc="/mascots/projects-click.webp"
+              alt="Astro-Wolf engineer holding a wrench next to a mini rocket"
+            />
+          </div>
         </div>
 
         <div className="divide-y divide-white/[0.08]">
@@ -341,46 +364,56 @@ export function HomeSummary({ portfolio }: HomeSummaryProps) {
         aria-hidden="true"
       />
 
-      {/* 3. Tech Stack Summary (zickrian.dev numbered 2-column table) */}
-      <section className="bg-[#0a0a0a] px-5 sm:px-6 py-6" aria-labelledby="home-stack">
-        <div className="mb-5">
+      {/* 4. Tech Stack Summary (mascot brought forward on LEFT facing right) */}
+      <section className="relative bg-[#0a0a0a]" aria-labelledby="home-stack">
+        <div className="relative px-5 sm:px-6 pt-5 pb-3.5 border-b border-white/[0.08]">
+          <div className="absolute left-3 sm:left-4 bottom-0 z-30">
+            <SectionMascot
+              idleSrc="/mascots/stack-idle.webp"
+              clickSrc="/mascots/stack-click.webp"
+              alt="Astro-Wolf floating in zero gravity with orbiting code cubes"
+              side="left"
+            />
+          </div>
           <h2
             id="home-stack"
-            className="text-[28px] sm:text-[31px] font-bold tracking-tight text-white leading-tight"
+            className="pl-[102px] sm:pl-[122px] text-[28px] sm:text-[31px] font-bold tracking-tight text-white leading-tight"
           >
             Stack
           </h2>
         </div>
 
-        <div className="divide-y divide-white/[0.06]">
-          {skills.map((group, idx) => {
-            const num = String(idx + 1).padStart(2, "0");
-            const shortLabel = SHORT_CATEGORY_LABELS[group.group] || group.group;
-            return (
-              <div
-                key={group.group}
-                className="py-4 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2.5 sm:gap-4 items-start"
-              >
-                <div className="font-mono text-[14px] text-zinc-500 pt-1">
-                  <span className="text-zinc-600 mr-2">{num}</span>
-                  <span>{shortLabel}</span>
+        <div className="px-5 sm:px-6 py-6">
+          <div className="divide-y divide-white/[0.06]">
+            {skills.map((group, idx) => {
+              const num = String(idx + 1).padStart(2, "0");
+              const shortLabel = SHORT_CATEGORY_LABELS[group.group] || group.group;
+              return (
+                <div
+                  key={group.group}
+                  className="py-4 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2.5 sm:gap-4 items-start"
+                >
+                  <div className="font-mono text-[14px] text-zinc-500 pt-1">
+                    <span className="text-zinc-600 mr-2">{num}</span>
+                    <span>{shortLabel}</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map((skill) => (
+                      <span
+                        key={skill.name}
+                        className="text-[13.5px] text-zinc-300 bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 rounded-md hover:border-white/20 hover:text-white transition-colors"
+                      >
+                        {skill.name}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill.name}
-                      className="text-[13.5px] text-zinc-300 bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 rounded-md hover:border-white/20 hover:text-white transition-colors"
-                    >
-                      {skill.name}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+          {/* Live Monochrome GitHub Contributions Graph (inside Stack section) */}
+          <GitHubContributions githubUrl={profile.github} />
         </div>
-        {/* Live Monochrome GitHub Contributions Graph (inside Stack section) */}
-        <GitHubContributions githubUrl={profile.github} />
       </section>
 
       {/* Thin transparent starfield spacer strip between Stack & Certifications */}
@@ -391,15 +424,22 @@ export function HomeSummary({ portfolio }: HomeSummaryProps) {
             aria-hidden="true"
           />
 
-          {/* 5. Certifications Section (exact zickrian.dev style with dashed icon column + Show more) */}
-          <section className="bg-[#0a0a0a]" aria-labelledby="home-certifications">
-            <div className="px-5 sm:px-6 pt-5 pb-3.5 border-b border-white/[0.08]">
+          {/* 5. Certifications Section (mascot brought forward on RIGHT facing left) */}
+          <section className="relative bg-[#0a0a0a]" aria-labelledby="home-certifications">
+            <div className="relative px-5 sm:px-6 pt-5 pb-3.5 border-b border-white/[0.08]">
               <h2
                 id="home-certifications"
                 className="text-[28px] sm:text-[31px] font-bold tracking-tight text-white leading-tight"
               >
                 Certifications
               </h2>
+              <div className="absolute right-3 sm:right-5 bottom-0 z-30">
+                <SectionMascot
+                  idleSrc="/mascots/certifications-idle.webp"
+                  clickSrc="/mascots/certifications-click.webp"
+                  alt="Astro-Wolf proudly holding a golden star trophy"
+                />
+              </div>
             </div>
 
             <div className="divide-y divide-white/[0.08]">

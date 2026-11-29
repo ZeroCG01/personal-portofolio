@@ -102,10 +102,58 @@ body {
   animation: neon-breath-b 8s ease-in-out infinite;
 }
 
+@keyframes mascot-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes mascot-zero-g {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes mascot-hop {
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+  35% {
+    transform: translateY(-10px) scale(1.08);
+  }
+  70% {
+    transform: translateY(-2px) scale(0.97);
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.animate-mascot-bob {
+  animation: mascot-bob 3.6s ease-in-out infinite;
+}
+
+.animate-mascot-zero-g {
+  animation: mascot-zero-g 4.2s ease-in-out infinite;
+}
+
+.animate-mascot-hop {
+  animation: mascot-hop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-pastel-shift,
   .animate-neon-breath-a,
-  .animate-neon-breath-b {
+  .animate-neon-breath-b,
+  .animate-mascot-bob,
+  .animate-mascot-zero-g,
+  .animate-mascot-hop {
     animation: none;
   }
 }

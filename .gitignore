@@ -36,3 +36,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# raw/intermediate mascot source files (only optimized *.webp are deployed)
+/public/mascots/animation/
+/public/mascots/flow-inputs/
+/public/mascots/*.png
+
