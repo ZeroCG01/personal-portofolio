@@ -197,6 +197,58 @@ export const portfolio: Portfolio = {
       ],
     },
     {
+      id: "saku-ledger",
+      title: "SakuLedger — Banking-Grade Personal Finance & Smart Receipt Tracker",
+      year: 2026,
+      category: "Full-Stack Fintech & AI Web Application",
+      featured: false,
+      description:
+        "A personal finance and smart receipt tracker built with mini core-banking architecture—featuring a Double-Entry Ledger, PostgreSQL ACID row-level locking, Idempotency Keys, immutable PIN-verified reversals, EOD self-reconciliation, and a Gemini Vision AI receipt scanner.",
+      problem:
+        "Typical CRUD expense trackers mutate wallet balances directly with floating-point numbers, making them vulnerable to rounding errors, race-condition overdrafts, duplicate retries, and untraceable edits when managing multi-wallet finances.",
+      solution:
+        "Built a full-stack Next.js 15 & Supabase PostgreSQL financial ledger enforcing balanced double-entry journals (SUM(DEBIT) === SUM(CREDIT)), NUMERIC(19, 2) + Decimal.js exact arithmetic, ordered SELECT ... FOR UPDATE row locking, and a human-in-the-loop Gemini Vision AI receipt scanner.",
+      contribution: [
+        "Engineered a core Double-Entry Ledger engine on Supabase PostgreSQL + Prisma enforcing balanced multi-line journals, split multi-category expenses, inter-wallet transfers with separate bank admin fees, and immutable PIN-verified REVERSAL journals",
+        "Eliminated financial race conditions, deadlocks, and duplicate postings using ordered row-level locking (SELECT ... FOR UPDATE ORDER BY id ASC), mandatory Idempotency-Key constraints, and exact NUMERIC(19, 2) + Decimal.js arithmetic",
+        "Built an EOD Self-Reconciliation endpoint (/api/v1/system/reconcile) that recomputes every account balance from ledger_lines and verifies zero discrepancy against cached balances and global ledger equilibrium",
+        "Implemented a Smart Receipt Scanner using Gemini Vision AI (@google/genai Interactions API with auto-fallback chain) featuring magic-bytes validation, SHA-256 duplicate receipt detection, mathematical subtotal+tax verification, and Human-in-the-loop review",
+        "Hardened security with JWT HttpOnly cookies, 6-digit transaction PINs, sliding-window rate limiting, sensitive log masking, CSV Formula Injection protection, permanent audit_logs, and Vitest unit + live PostgreSQL concurrency test suites",
+      ],
+      technicalDetails: [
+        "Framework & UI: Next.js 15 (App Router Full-Stack), TypeScript (Strict), Tailwind CSS v4, Recharts, Lucide React",
+        "Database & Accounting Engine: Supabase PostgreSQL, Prisma ORM, NUMERIC(19, 2), Decimal.js, Raw SQL SELECT ... FOR UPDATE",
+        "AI Receipt Scanner: @google/genai (Gemini Vision Interactions API, Structured JSON Output, multi-model fallback chain, SHA-256 deduplication)",
+        "Security & Testing: Zod, jose (JWT HttpOnly Cookie), bcryptjs, Vitest (14 unit tests + live PostgreSQL race-condition & idempotency tests), GitHub Actions CI",
+      ],
+      challenges: [
+        "Preventing concurrent overdrafts and deadlocks under parallel debit bursts while keeping transaction latency low through deterministic row-lock ordering",
+        "Ensuring resilient AI receipt extraction across varied Indonesian store receipts via magic-bytes verification, subtotal+tax math checks, model auto-fallback, and manual fallback UI",
+      ],
+      outcomes: [
+        "Passed live PostgreSQL concurrency tests: 10 parallel Rp20,000 debits against a Rp100,000 balance yield exactly 5 posted journals, 5 InsufficientBalanceError rejections, Rp0 final balance, and 0 reconciliation discrepancy (HEALTHY)",
+        "Passed parallel idempotency tests (5 simultaneous identical Idempotency-Key requests record exactly 1 journal) alongside 14 automated unit tests covering accounting invariants, receipt validation, and security",
+      ],
+      image: {
+        src: "/projects/saku-ledger.jpg",
+        alt: "SakuLedger Banking-Grade Personal Finance and Double-Entry Ledger Screenshot",
+        width: 1024,
+        height: 512,
+      },
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Supabase",
+        "Decimal.js",
+        "Gemini API",
+        "Tailwind CSS",
+        "Vitest",
+      ],
+      repoUrl: "https://github.com/ZeroCG01/saku-ledger",
+    },
+    {
       id: "noot",
       title: "Noot — Universal AI Quiz Generator",
       year: 2026,
