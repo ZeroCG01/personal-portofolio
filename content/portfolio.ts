@@ -216,10 +216,10 @@ export const portfolio: Portfolio = {
         "Closes the learning loop automatically by turning weak evaluation concepts directly into focused remedial quizzes",
       ],
       image: {
-        src: "/projects/noot.svg",
-        alt: "Noot Universal AI Quiz Generator Preview",
-        width: 1200,
-        height: 675,
+        src: "/projects/noot.png",
+        alt: "Noot Universal AI Quiz Generator Screenshot",
+        width: 1024,
+        height: 419,
       },
       stack: [
         "React.js",
@@ -230,6 +230,56 @@ export const portfolio: Portfolio = {
         "JavaScript",
       ],
       repoUrl: "https://github.com/ZeroCG01/Noot",
+    },
+    {
+      id: "personal-portfolio",
+      title: "Personal Portfolio — Space-Themed Portfolio & AI Assistant",
+      year: 2026,
+      category: "Full-Stack Web & AI Application",
+      featured: false,
+      description:
+        "An interactive space-themed personal portfolio featuring an HTML5 Canvas rotating pixel-art Earth & starfield, a parallel right-side Gemini AI Portfolio & CV chatbot, animated Astro-Wolf WebP mascots, live GitHub contributions, and platform-styled footer hover cards.",
+      problem:
+        "Traditional static developer portfolios often feel passive for recruiters who want to quickly verify engineering craft, explore project architecture, and ask specific questions about skills or availability without digging through long PDFs.",
+      solution:
+        "Built a fast Next.js 15 & TypeScript portfolio combining minimalist outer-space visuals with a persistent parallel Gemini AI Chat panel, interactive animated mascots, live GitHub activity integration, and verified certification links.",
+      contribution: [
+        "Built custom HTML5 Canvas animations for the rotating pixel-art Earth + orbiting satellite banner, outer-space starfield with shooting stars, and subtle silk wave threads inside the chat sidebar",
+        "Engineered a persistent parallel right-side AI Portfolio & CV Chatbot powered by Google Gemini API with first-person persona, bilingual ID/EN auto-detection, strict topic guardrails, per-IP rate limiting, and local fallback",
+        "Created an automated FFmpeg + Python/NumPy chroma-key pipeline converting 10 Astro-Wolf idle & click reaction videos into transparent Animated WebP sprites with instant frame-0 Blob replay",
+        "Built platform-authentic Footer social hover cards (GitHub live green heatmap, LinkedIn profile card, Gmail compose with copy-email, and Resume PDF preview) plus live GitHub contributions API caching",
+      ],
+      technicalDetails: [
+        "Framework: Next.js 15 (App Router), React 19, TypeScript (Strict), Tailwind CSS v4",
+        "AI & APIs: Google Gemini REST API (/api/chat), GitHub Contributions & Profile API (/api/github-contributions), Zod validation, Upstash/In-Memory rate limiting",
+        "Visuals & Media: HTML5 Canvas 2D, Animated WebP sprites (FFmpeg + NumPy chroma-key & glass despill), Web Audio API subtle click sounds",
+        "Deployment & SEO: Vercel, Open Graph metadata, JSON-LD Person schema, dynamic sitemap.xml & robots.txt",
+      ],
+      challenges: [
+        "Keeping the centered 680px portfolio column 100% static while docking the translucent parallel AI Chat panel cleanly into the exact right-side viewport margin across desktop and mobile",
+        "Eliminating magenta chroma-key halo and helmet glass color bleed across 480+ video frames while unifying idle/click bounding boxes for zero-jitter sprite swaps",
+      ],
+      outcomes: [
+        "Deployed live at aliframadhani.vercel.app with sub-second navigation, persistent cross-tab AI chat, and zero TypeScript or ESLint issues",
+        "Serves as an interactive live demonstration of full-stack engineering, AI guardrails, and attention to UI craft",
+      ],
+      image: {
+        src: "/projects/personal-portfolio.jpg",
+        alt: "Personal Portfolio Space-Themed Website and Astro-Wolf Screenshot",
+        width: 1024,
+        height: 457,
+      },
+      stack: [
+        "Next.js",
+        "React.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Gemini API",
+        "HTML5 Canvas",
+        "Vercel",
+      ],
+      liveUrl: "https://aliframadhani.vercel.app",
+      repoUrl: "https://github.com/ZeroCG01/personal-portofolio",
     },
     {
       id: "gethired",
