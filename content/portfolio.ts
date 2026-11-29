@@ -127,7 +127,7 @@ export const portfolio: Portfolio = {
     email: "muhalif1604@gmail.com",
     avatar: "/avatar.jpg",
     banner: "/banner-earth.jpg",
-    cvUrl: "/cv.pdf",
+    cvUrl: "/CV_Muhammad Alif Ramadhani.pdf",
     openToWork: true,
   },
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { playClickSound } from "@/lib/sound";
+import { useChat } from "./ChatProvider";
 import {
   Home,
   Folder,
@@ -16,14 +17,14 @@ import {
   VolumeX,
 } from "lucide-react";
 
-const TABS = [
+const PAGE_TABS = [
   { href: "/", label: "Home", icon: Home },
   { href: "/projects", label: "Projects", icon: Folder },
-  { href: "/contact", label: "Contact", icon: MessageCircle },
 ] as const;
 
 export function TabBar() {
   const pathname = usePathname();
+  const { isOpen: isChatOpen, toggleChat } = useChat();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [isDark, setIsDark] = useState(true);
@@ -108,7 +109,7 @@ export function TabBar() {
       data-purpose="tab-navigation"
       aria-label="Primary navigation"
     >
-      {TABS.map((tab) => {
+      {PAGE_TABS.map((tab) => {
         const isActive =
           tab.href === "/"
             ? pathname === "/"
@@ -161,6 +162,36 @@ export function TabBar() {
           </Link>
         );
       })}
+
+      {/* Parallel Right-Side AI Chat Toggle Button (stays open while navigating tabs) */}
+      <button
+        type="button"
+        onClick={() => {
+          setSettingsOpen(false);
+          if (soundEnabled) playClickSound(isChatOpen ? 460 : 580);
+          toggleChat();
+        }}
+        aria-pressed={isChatOpen}
+        aria-label={isChatOpen ? "Close AI Chat" : "Open AI Chat"}
+        className="group flex-1 h-14 hover:bg-white/[0.03] transition-colors relative flex justify-center items-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+      >
+        <MessageCircle
+          className={cn(
+            "w-[20px] h-[20px] transition-all",
+            isChatOpen
+              ? "text-zinc-100 fill-zinc-100"
+              : "text-zinc-500 group-hover:text-zinc-200"
+          )}
+          strokeWidth={isChatOpen ? 2 : 1.75}
+        />
+
+        <span
+          role="tooltip"
+          className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 z-50 whitespace-nowrap rounded-md bg-white px-2.5 py-1 text-[12.5px] font-semibold text-zinc-900 shadow-lg shadow-black/40 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150"
+        >
+          {isChatOpen ? "Close Chat" : "Chat"}
+        </span>
+      </button>
 
       {/* Rightmost Settings Dropdown Trigger (not a separate page — matches zickrian.dev) */}
       <div

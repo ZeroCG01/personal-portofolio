@@ -6,6 +6,7 @@ import { SpaceBackground } from "@/components/SpaceBackground";
 import { ProfileHeader } from "@/components/ProfileHeader";
 import { TabBar } from "@/components/TabBar";
 import { Footer } from "@/components/Footer";
+import { ChatProvider } from "@/components/ChatProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -88,7 +89,7 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head />
       <body
-        className={`${inter.variable} ${caveat.variable} bg-[#09090b] text-[#f4f4f5] min-h-screen flex justify-center selection:bg-white/20 selection:text-white`}
+        className={`${inter.variable} ${caveat.variable} bg-[#09090b] text-[#f4f4f5] min-h-screen selection:bg-white/20 selection:text-white`}
         suppressHydrationWarning
       >
         {/* Crisp Outer Space Starfield + Occasional Shooting Stars */}
@@ -99,20 +100,23 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <main
-          className="w-full max-w-[680px] border-x border-white/[0.08] min-h-screen flex flex-col relative z-10"
-          data-purpose="portfolio-single-column"
-        >
-          {/* Persistent Profile Header (keeps Pixel Earth & Satellite smoothly animating across tabs) */}
-          <ProfileHeader profile={portfolio.profile} />
 
-          {/* Feed Container (transparent wrapper allows starfield spacer strips to shine through) */}
-          <div className="flex-1 flex flex-col">
-            <TabBar />
-            <div className="flex-1">{children}</div>
-            <Footer profile={portfolio.profile} />
-          </div>
-        </main>
+        <ChatProvider profile={portfolio.profile}>
+          <main
+            className="w-full max-w-[680px] border-x border-white/[0.08] min-h-screen flex flex-col relative z-10"
+            data-purpose="portfolio-single-column"
+          >
+            {/* Persistent Profile Header (keeps Pixel Earth & Satellite smoothly animating across tabs) */}
+            <ProfileHeader profile={portfolio.profile} />
+
+            {/* Feed Container (transparent wrapper allows starfield spacer strips to shine through) */}
+            <div className="flex-1 flex flex-col">
+              <TabBar />
+              <div className="flex-1">{children}</div>
+              <Footer profile={portfolio.profile} />
+            </div>
+          </main>
+        </ChatProvider>
       </body>
     </html>
   );

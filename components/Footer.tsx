@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { Profile } from "@/content/portfolio";
 import { FooterContactLinks } from "./FooterHoverCard";
+import { useChat } from "./ChatProvider";
 
 export interface FooterProps {
   profile: Profile;
@@ -9,6 +12,7 @@ export interface FooterProps {
 
 export function Footer({ profile }: FooterProps) {
   const currentYear = new Date().getFullYear();
+  const { openChat } = useChat();
 
   return (
     <footer
@@ -55,12 +59,13 @@ export function Footer({ profile }: FooterProps) {
               </Link>
             </li>
             <li>
-              <Link
-                href="/contact"
-                className="hover:text-zinc-100 transition-colors"
+              <button
+                type="button"
+                onClick={openChat}
+                className="hover:text-zinc-100 transition-colors cursor-pointer"
               >
-                Contact
-              </Link>
+                Chat
+              </button>
             </li>
           </ul>
         </div>

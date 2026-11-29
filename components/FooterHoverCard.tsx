@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { Profile } from "@/content/portfolio";
+import { useChat } from "./ChatProvider";
 import {
   ArrowUpRight,
   Check,
@@ -136,6 +136,7 @@ export interface FooterContactLinksProps {
 }
 
 export function FooterContactLinks({ profile }: FooterContactLinksProps) {
+  const { openChat } = useChat();
   const githubUsername = useMemo(
     () => extractGitHubUsername(profile.github),
     [profile.github]
@@ -381,12 +382,13 @@ export function FooterContactLinks({ profile }: FooterContactLinksProps) {
                     >
                       Connect
                     </a>
-                    <Link
-                      href="/contact"
-                      className="px-4 py-1.5 rounded-full border border-[#70B5F9] hover:bg-[#70B5F9]/15 text-[#70B5F9] text-[12px] font-semibold transition-colors"
+                    <button
+                      type="button"
+                      onClick={openChat}
+                      className="px-4 py-1.5 rounded-full border border-[#70B5F9] hover:bg-[#70B5F9]/15 text-[#70B5F9] text-[12px] font-semibold transition-colors cursor-pointer"
                     >
                       Message
-                    </Link>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -522,7 +524,7 @@ export function FooterContactLinks({ profile }: FooterContactLinksProps) {
                       PDF
                     </span>
                     <span className="text-[11.5px] font-mono text-zinc-200 truncate">
-                      CV_Muhammad_Alif.pdf
+                      CV_Muhammad Alif Ramadhani.pdf
                     </span>
                   </div>
                   <span className="text-[10px] font-mono text-zinc-500 shrink-0">

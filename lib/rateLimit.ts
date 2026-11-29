@@ -1,12 +1,24 @@
 // In-memory fallback rate limiter for development or when Upstash is not configured
 const inMemoryStore = new Map<string, { count: number; expiresAt: number }>();
 
-const WINDOW_MS = 10 * 60 * 1000; // 10 minutes
-const MAX_REQUESTS = 5;
+const DEFAULT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const DEFAULT_MAX_REQUESTS = 5;
+
+export interface RateLimitOptions {
+  prefix?: string;
+  maxRequests?: number;
+  windowMs?: number;
+}
 
 export async function checkRateLimit(
-  ip: string
+  ip: string,
+  options: RateLimitOptions = {}
 ): Promise<{ success: boolean; limit: number; remaining: number; reset: number }> {
+  const prefix = options.prefix ?? "contact";
+  const maxRequests = options.maxRequests ?? DEFAULT_MAX_REQUESTS;
+  const windowMs = options.windowMs ?? DEFAULT_WINDOW_MS;
+  const key = `${prefix}_${ip}`;
+
   const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
   const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
 
@@ -22,13 +34,14 @@ export async function checkRateLimit(
         token: upstashToken,
       });
 
+      const windowSeconds = Math.max(1, Math.round(windowMs / 1000));
       const ratelimit = new Ratelimit({
         redis,
-        limiter: Ratelimit.slidingWindow(MAX_REQUESTS, "10 m"),
+        limiter: Ratelimit.slidingWindow(maxRequests, `${windowSeconds} s`),
         analytics: true,
       });
 
-      const result = await ratelimit.limit(`contact_${ip}`);
+      const result = await ratelimit.limit(key);
       return {
         success: result.success,
         limit: result.limit,
@@ -42,25 +55,25 @@ export async function checkRateLimit(
 
   // In-memory fallback
   const now = Date.now();
-  const entry = inMemoryStore.get(ip);
+  const entry = inMemoryStore.get(key);
 
   if (!entry || now > entry.expiresAt) {
-    inMemoryStore.set(ip, {
+    inMemoryStore.set(key, {
       count: 1,
-      expiresAt: now + WINDOW_MS,
+      expiresAt: now + windowMs,
     });
     return {
       success: true,
-      limit: MAX_REQUESTS,
-      remaining: MAX_REQUESTS - 1,
-      reset: now + WINDOW_MS,
+      limit: maxRequests,
+      remaining: maxRequests - 1,
+      reset: now + windowMs,
     };
   }
 
-  if (entry.count >= MAX_REQUESTS) {
+  if (entry.count >= maxRequests) {
     return {
       success: false,
-      limit: MAX_REQUESTS,
+      limit: maxRequests,
       remaining: 0,
       reset: entry.expiresAt,
     };
@@ -69,8 +82,8 @@ export async function checkRateLimit(
   entry.count += 1;
   return {
     success: true,
-    limit: MAX_REQUESTS,
-    remaining: MAX_REQUESTS - entry.count,
+    limit: maxRequests,
+    remaining: maxRequests - entry.count,
     reset: entry.expiresAt,
   };
 }
