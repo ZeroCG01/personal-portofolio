@@ -38,9 +38,8 @@ export function HomeSummary({ portfolio }: HomeSummaryProps) {
   const initialProjects = projects.slice(0, 3);
   const extraProjects = projects.slice(3);
 
-  const visibleCerts = showAllCerts
-    ? certifications
-    : certifications.slice(0, 3);
+  const initialCerts = certifications.slice(0, 3);
+  const extraCerts = certifications.slice(3);
 
   const toggleExp = (id: string) => {
     setOpenExpIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -443,7 +442,7 @@ export function HomeSummary({ portfolio }: HomeSummaryProps) {
             </div>
 
             <div className="divide-y divide-white/[0.08]">
-              {visibleCerts.map((cert) => {
+              {initialCerts.map((cert) => {
                 const badgeText =
                   cert.badgeText ||
                   cert.issuer
@@ -473,6 +472,7 @@ export function HomeSummary({ portfolio }: HomeSummaryProps) {
                         </div>
                       ) : (
                         <div
+                          data-preserve-color="true"
                           className={`w-10 h-10 rounded-lg flex items-center justify-center text-[11px] font-extrabold tracking-tight shadow-sm ${
                             cert.badgeBg || "bg-white text-zinc-900"
                           }`}
@@ -523,19 +523,114 @@ export function HomeSummary({ portfolio }: HomeSummaryProps) {
               })}
             </div>
 
-            {certifications.length > 3 && (
+            {extraCerts.length > 0 && (
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                  showAllCerts
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                }`}
+                aria-hidden={!showAllCerts}
+              >
+                <div className="overflow-hidden">
+                  <div className="divide-y divide-white/[0.08] border-t border-white/[0.08]">
+                    {extraCerts.map((cert) => {
+                      const badgeText =
+                        cert.badgeText ||
+                        cert.issuer
+                          .split(" ")
+                          .map((w) => w[0])
+                          .join("")
+                          .slice(0, 2)
+                          .toUpperCase();
+
+                      const RowContent = (
+                        <>
+                          <div className="w-[72px] sm:w-[80px] border-r border-dashed border-white/[0.1] flex items-center justify-center shrink-0 py-4">
+                            {cert.logo ? (
+                              <div
+                                className={`w-10 h-10 rounded-lg ${
+                                  cert.logoBg || "bg-white"
+                                } ring-1 ring-white/15 overflow-hidden flex items-center justify-center p-1 shadow-sm`}
+                              >
+                                <Image
+                                  src={cert.logo}
+                                  alt={`${cert.issuer} logo`}
+                                  width={80}
+                                  height={80}
+                                  className="w-full h-full object-contain"
+                                />
+                              </div>
+                            ) : (
+                              <div
+                                data-preserve-color="true"
+                                className={`w-10 h-10 rounded-lg flex items-center justify-center text-[11px] font-extrabold tracking-tight shadow-sm ${
+                                  cert.badgeBg || "bg-white text-zinc-900"
+                                }`}
+                              >
+                                {badgeText}
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="flex-1 min-w-0 px-5 py-4.5 flex items-center justify-between gap-4">
+                            <div className="min-w-0">
+                              <h3 className="text-[16.5px] font-semibold text-zinc-100 group-hover:text-white transition-colors leading-snug">
+                                {cert.title}
+                              </h3>
+                              <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13.5px] text-zinc-400">
+                                <span>@ {cert.issuer}</span>
+                                <span className="text-zinc-700">|</span>
+                                <span className="font-mono text-[13px] text-zinc-400">
+                                  {cert.date}
+                                </span>
+                              </div>
+                            </div>
+
+                            <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-zinc-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                          </div>
+                        </>
+                      );
+
+                      return cert.credentialUrl ? (
+                        <a
+                          key={cert.id}
+                          href={cert.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={showAllCerts ? 0 : -1}
+                          className="group flex items-stretch hover:bg-white/[0.03] transition-colors"
+                        >
+                          {RowContent}
+                        </a>
+                      ) : (
+                        <div
+                          key={cert.id}
+                          className="group flex items-stretch hover:bg-white/[0.03] transition-colors"
+                        >
+                          {RowContent}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {extraCerts.length > 0 && (
               <div className="py-4.5 flex justify-center border-t border-white/[0.08]">
                 <button
                   type="button"
                   onClick={() => setShowAllCerts((prev) => !prev)}
+                  aria-expanded={showAllCerts}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[13.5px] font-medium text-zinc-300 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] transition-colors cursor-pointer"
                 >
                   <span>{showAllCerts ? "Show less" : "Show more"}</span>
-                  {showAllCerts ? (
-                    <ChevronUp className="w-4 h-4" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4" />
-                  )}
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-300 ${
+                      showAllCerts ? "rotate-180" : ""
+                    }`}
+                  />
                 </button>
               </div>
             )}
