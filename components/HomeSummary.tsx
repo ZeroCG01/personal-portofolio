@@ -275,6 +275,7 @@ export function HomeSummary({ portfolio }: HomeSummaryProps) {
             <Link
               key={project.id}
               href={`/projects/${project.id}`}
+              scroll={false}
               className="group px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors"
             >
               <div className="flex items-center gap-3.5 min-w-0">
@@ -312,6 +313,7 @@ export function HomeSummary({ portfolio }: HomeSummaryProps) {
                   <Link
                     key={project.id}
                     href={`/projects/${project.id}`}
+                    scroll={false}
                     tabIndex={showAllProjects ? 0 : -1}
                     className="group px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors"
                   >

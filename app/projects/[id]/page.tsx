@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { portfolio } from "@/content/portfolio";
 import { GithubIcon } from "@/components/ui/Icons";
+import { ScrollToTabBar } from "@/components/ScrollToTabBar";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 
 interface ProjectDetailPageProps {
@@ -47,10 +48,12 @@ export default async function ProjectDetailPage({
 
   return (
     <article className="bg-[#0a0a0a]" data-purpose="project-detail">
+      <ScrollToTabBar />
       {/* Top Back Navigation Strip */}
       <div className="px-5 sm:px-6 py-4 border-b border-white/[0.08] flex items-center justify-between gap-3">
         <Link
           href="/projects"
+          scroll={false}
           className="inline-flex items-center gap-2 text-[14px] text-zinc-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -75,7 +78,9 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Action Links */}
-        {(project.liveUrl || project.repoUrl) && (
+        {(project.liveUrl ||
+          project.repoUrl ||
+          (project.repoLinks && project.repoLinks.length > 0)) && (
           <div className="flex flex-wrap items-center gap-2.5">
             {project.liveUrl && (
               <a
@@ -88,7 +93,20 @@ export default async function ProjectDetailPage({
                 <span>Live Demo</span>
               </a>
             )}
-            {project.repoUrl && (
+            {project.repoLinks && project.repoLinks.length > 0 ? (
+              project.repoLinks.map((repo) => (
+                <a
+                  key={repo.href}
+                  href={repo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] text-zinc-100 text-[13.5px] font-medium transition-colors"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                  <span>{repo.label}</span>
+                </a>
+              ))
+            ) : project.repoUrl ? (
               <a
                 href={project.repoUrl}
                 target="_blank"
@@ -98,7 +116,7 @@ export default async function ProjectDetailPage({
                 <GithubIcon className="w-4 h-4" />
                 <span>GitHub Repository</span>
               </a>
-            )}
+            ) : null}
           </div>
         )}
 

@@ -31,7 +31,11 @@ export function buildPortfolioSystemPrompt(): string {
         p.solution ? `  Solution: ${p.solution}` : null,
         p.outcomes?.length ? `  Outcomes: ${p.outcomes.join("; ")}` : null,
         p.liveUrl ? `  Live/Demo: ${p.liveUrl}` : null,
-        p.repoUrl ? `  GitHub: ${p.repoUrl}` : null,
+        p.repoLinks?.length
+          ? `  GitHub Repos: ${p.repoLinks.map((r) => `${r.label} (${r.href})`).join(", ")}`
+          : p.repoUrl
+            ? `  GitHub: ${p.repoUrl}`
+            : null,
       ]
         .filter(Boolean)
         .join("\n");

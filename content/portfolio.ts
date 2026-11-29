@@ -42,6 +42,7 @@ export type Project = {
   stack: string[];
   liveUrl?: string;
   repoUrl?: string;
+  repoLinks?: Link[];
   caseStudyUrl?: string;
 };
 
@@ -146,12 +147,13 @@ export const portfolio: Portfolio = {
         "Built a cross-platform React Native & Expo mobile application powered by a hybrid NLP + RAG + LLM microservice on FastAPI with an Early-Exit Guardrail mechanism.",
       contribution: [
         "Architected end-to-end mobile & hybrid AI system from Supabase PostgreSQL schema to FastAPI microservice deployment",
+        "Coordinated with Dinas Kebudayaan dan Pariwisata (Disbudpar) Provinsi Sumatera Selatan for domain validation and localized Palembang tourism data",
         "Fine-tuned XLM-RoBERTa for 13-class intent classification (93.51% accuracy) and Named Entity Recognition (96.74% Micro-F1)",
         "Implemented an Early-Exit Guardrail mechanism reducing response latency to under 100 ms and cutting LLM API costs by up to 60%",
-        "Built cross-platform mobile UI using React Native, Expo Router, and NativeWind",
+        "Built cross-platform mobile UI using React Native, Expo Router, NativeWind, and Google Maps API for destination mapping & navigation",
       ],
       technicalDetails: [
-        "Mobile: React Native, Expo, NativeWind",
+        "Mobile & Maps: React Native, Expo, NativeWind, Google Maps API",
         "Backend & AI Microservice: Python, FastAPI, PyTorch, Hugging Face (XLM-RoBERTa), RAG & LLM fallback",
         "Database & Auth: Supabase (PostgreSQL, Row Level Security)",
         "Optimization: Early-Exit Guardrail (< 100 ms latency, up to 60% API cost reduction)",
@@ -173,6 +175,7 @@ export const portfolio: Portfolio = {
       stack: [
         "React Native",
         "Expo",
+        "Google Maps API",
         "Python",
         "FastAPI",
         "PyTorch",
@@ -181,7 +184,17 @@ export const portfolio: Portfolio = {
       ],
       liveUrl:
         "https://drive.google.com/file/d/1DtoFeFzS8LkrJ1z33B_AnhzvFkbvxykr/view?usp=sharing",
-      repoUrl: "https://github.com/ZeroCG01/pelesir-palembang-chatbot",
+      repoUrl: "https://github.com/ZeroCG01/pelesir-palembang-app",
+      repoLinks: [
+        {
+          label: "Mobile App Repo",
+          href: "https://github.com/ZeroCG01/pelesir-palembang-app",
+        },
+        {
+          label: "AI Chatbot Repo",
+          href: "https://github.com/ZeroCG01/pelesir-palembang-chatbot",
+        },
+      ],
     },
     {
       id: "noot",
@@ -314,10 +327,10 @@ export const portfolio: Portfolio = {
         "Complete end-to-end job hunt tracking with visual timelines, duplicate prevention, and actionable response-rate analytics",
       ],
       image: {
-        src: "/projects/gethired.svg",
-        alt: "GetHired Offline-First Mobile Job Tracker Preview",
-        width: 1200,
-        height: 675,
+        src: "/projects/gethired.jpg",
+        alt: "GetHired Offline-First Mobile Job Tracker Screenshot",
+        width: 1024,
+        height: 457,
       },
       stack: [
         "React Native",
@@ -362,10 +375,10 @@ export const portfolio: Portfolio = {
         "Unified interactive navigation, itinerary cost estimation, bookmarking, and community feedback into one seamless web experience",
       ],
       image: {
-        src: "/projects/pelesir-palembang-web.svg",
-        alt: "Pelesir Palembang Web Tourism and Itinerary Platform Preview",
-        width: 1200,
-        height: 675,
+        src: "/projects/pelesir-palembang-web.jpg",
+        alt: "Pelesir Palembang Web Tourism and Itinerary Platform Screenshot",
+        width: 1024,
+        height: 491,
       },
       stack: [
         "React.js",
@@ -387,13 +400,13 @@ export const portfolio: Portfolio = {
       description:
         "Restaurant order management web app streamlining waiter-to-kitchen communication via category-based order routing, real-time notifications, Dine-in/Takeaway/PO workflows, and sales reporting.",
       image: {
-        src: "/projects/inventory-system.svg",
-        alt: "Servora Restaurant Order & Kitchen Management Preview",
-        width: 1200,
-        height: 675,
+        src: "/projects/servora.png",
+        alt: "Servora Restaurant Order & Kitchen Display System Screenshot",
+        width: 1024,
+        height: 464,
       },
       stack: ["React.js", "PHP", "Laravel", "MySQL", "Tailwind CSS"],
-      repoUrl: "https://github.com/ZeroCG01",
+      repoUrl: "https://github.com/ZeroCG01/servora",
     },
     {
       id: "gizgoat",
@@ -404,14 +417,14 @@ export const portfolio: Portfolio = {
       description:
         "Web platform for tracking calorie intake, BMI, physical activity, and sleep quality with personalized, data-driven AI recommendations.",
       image: {
-        src: "/projects/docuquery.svg",
-        alt: "GizGOAT AI-Powered Health Tracker Preview",
-        width: 1200,
-        height: 675,
+        src: "/projects/gizgoat.png",
+        alt: "GizGOAT AI-Powered Health Tracker Screenshot",
+        width: 1024,
+        height: 422,
       },
       stack: ["React.js", "Node.js", "Express.js", "Tailwind CSS", "Supabase"],
       liveUrl: "https://gizgoat.vercel.app",
-      repoUrl: "https://github.com/ZeroCG01",
+      repoUrl: "https://github.com/ZeroCG01/GizGoat-Capstone-Coding-Camp-DBS",
     },
   ],
 

@@ -25,6 +25,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             <Link
               key={project.id}
               href={`/projects/${project.id}`}
+              scroll={false}
               className={`group p-5 hover:bg-white/[0.025] transition-colors flex flex-col border-b border-white/[0.08] ${
                 isLeftCol ? "sm:border-r sm:border-white/[0.08]" : ""
               }`}
