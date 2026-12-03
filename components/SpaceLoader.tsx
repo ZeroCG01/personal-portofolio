@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { memo, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const SPLASH_STORAGE_KEY = "alif_portfolio_splash_v1";
-const FLIGHT_DURATION_MS = 2200;
+const FLIGHT_DURATION_MS = 2300;
 const HOLD_AT_COMPLETE_MS = 180;
 const EXIT_FADE_MS = 460;
 
@@ -21,15 +21,72 @@ function getStatusLabel(progress: number): string {
   return "Ready for launch";
 }
 
+// Isolated memoized sprite so React never touches the animated WebP <img> during flight
+const LoaderMascotSprite = memo(function LoaderMascotSprite({
+  onReady,
+}: {
+  onReady: () => void;
+}) {
+  return (
+    <div className="relative w-[96px] h-[82px] sm:w-[114px] sm:h-[97px] animate-mascot-bob">
+      <Image
+        src="/mascots/loader.webp"
+        alt="Astro-Wolf flying across the loading bar"
+        width={220}
+        height={188}
+        unoptimized
+        priority
+        onLoad={onReady}
+        onError={onReady}
+        className="w-full h-full object-contain [transform:translateZ(0)] drop-shadow-[0_6px_16px_rgba(255,255,255,0.12)]"
+      />
+    </div>
+  );
+});
+
 export function SpaceLoader() {
   const [phase, setPhase] = useState<Phase>("loading");
-  const [progress, setProgress] = useState<number>(0);
   const [spriteReady, setSpriteReady] = useState<boolean>(false);
+
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const mascotWrapRef = useRef<HTMLDivElement | null>(null);
+  const barFillRef = useRef<HTMLDivElement | null>(null);
+  const sparkRef = useRef<HTMLSpanElement | null>(null);
+  const statusTextRef = useRef<HTMLSpanElement | null>(null);
+  const pctTextRef = useRef<HTMLSpanElement | null>(null);
 
   const rafRef = useRef<number | null>(null);
   const holdTimerRef = useRef<number | null>(null);
   const exitTimerRef = useRef<number | null>(null);
   const finishedRef = useRef<boolean>(false);
+
+  const handleSpriteReady = useCallback(() => {
+    setSpriteReady(true);
+  }, []);
+
+  const applyProgressToDom = useCallback((ratio: number) => {
+    const clamped = Math.max(0, Math.min(1, ratio));
+    const trackWidth = trackRef.current?.offsetWidth ?? 360;
+    const xPx = clamped * trackWidth;
+    const pct = Math.round(clamped * 100);
+
+    if (mascotWrapRef.current) {
+      mascotWrapRef.current.style.transform = `translate3d(${xPx}px, 0, 0) translateX(-58%)`;
+    }
+    if (barFillRef.current) {
+      barFillRef.current.style.transform = `scaleX(${clamped})`;
+    }
+    if (sparkRef.current) {
+      sparkRef.current.style.transform = `translate3d(${xPx}px, -50%, 0) translateX(-50%)`;
+      sparkRef.current.style.opacity = clamped > 0.01 ? "1" : "0";
+    }
+    if (statusTextRef.current) {
+      statusTextRef.current.textContent = getStatusLabel(pct);
+    }
+    if (pctTextRef.current) {
+      pctTextRef.current.textContent = `${pct}%`;
+    }
+  }, []);
 
   const markStorageSeen = useCallback(() => {
     try {
@@ -53,7 +110,7 @@ export function SpaceLoader() {
         holdTimerRef.current = null;
       }
 
-      setProgress(100);
+      applyProgressToDom(1);
       markStorageSeen();
 
       if (immediate) {
@@ -68,7 +125,7 @@ export function SpaceLoader() {
         setPhase("done");
       }, EXIT_FADE_MS);
     },
-    [markStorageSeen]
+    [applyProgressToDom, markStorageSeen]
   );
 
   // Skip immediately if already seen in this session or reduced motion is preferred
@@ -114,7 +171,7 @@ export function SpaceLoader() {
     };
   }, [phase]);
 
-  // Run smooth left-to-right jetpack flight from 0% -> 100%
+  // Run smooth GPU-composited left-to-right jetpack flight without re-rendering React
   useEffect(() => {
     if (phase !== "loading" || !spriteReady || finishedRef.current) return;
 
@@ -124,13 +181,12 @@ export function SpaceLoader() {
       if (finishedRef.current) return;
       const raw = Math.min(1, (now - startTime) / FLIGHT_DURATION_MS);
       const eased = easeInOutQuad(raw);
-      const pct = eased * 100;
-      setProgress(pct);
+      applyProgressToDom(eased);
 
       if (raw < 1) {
         rafRef.current = requestAnimationFrame(step);
       } else {
-        setProgress(100);
+        applyProgressToDom(1);
         holdTimerRef.current = window.setTimeout(() => {
           triggerExit(false);
         }, HOLD_AT_COMPLETE_MS);
@@ -143,7 +199,7 @@ export function SpaceLoader() {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       if (holdTimerRef.current !== null) window.clearTimeout(holdTimerRef.current);
     };
-  }, [phase, spriteReady, triggerExit]);
+  }, [phase, spriteReady, applyProgressToDom, triggerExit]);
 
   // Cleanup exit timer on unmount
   useEffect(() => {
@@ -169,7 +225,6 @@ export function SpaceLoader() {
 
   if (phase === "done") return null;
 
-  const roundedProgress = Math.round(progress);
   const isExiting = phase === "exiting";
 
   return (
@@ -177,75 +232,62 @@ export function SpaceLoader() {
       id="space-loader-overlay"
       role="status"
       aria-live="polite"
-      aria-label={`Loading portfolio ${roundedProgress}%`}
+      aria-label="Loading portfolio"
       onClick={() => triggerExit(false)}
-      className={`fixed inset-0 z-[100] bg-[#09090b] starfield-bg flex flex-col items-center justify-center px-7 sm:px-10 select-none cursor-pointer transition-all duration-[460ms] ease-out ${
+      className={`fixed inset-0 z-[100] bg-[#09090b] starfield-dense flex flex-col items-center justify-center px-7 sm:px-10 select-none cursor-pointer transition-all duration-[460ms] ease-out ${
         isExiting
           ? "opacity-0 scale-[1.03] pointer-events-none"
           : "opacity-100 scale-100"
       }`}
     >
-      {/* Subtle outer-space radial glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.10)_0%,rgba(9,9,11,0)_62%)]"
-      />
-
       <div className="relative z-10 w-full max-w-[420px] flex flex-col items-center">
-        {/* Minimalist identity badge */}
-        <div className="mb-3 flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 text-[11px] font-mono tracking-[0.16em] uppercase text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse" />
-            <span>Alif Ramadhani</span>
-          </div>
-        </div>
-
         {/* Track + Flying Jetpack Astro-Wolf */}
-        <div className="relative w-full pt-24 sm:pt-28 pb-2">
-          {/* Mascot gliding smoothly from 0% (left) to 100% (right) */}
+        <div ref={trackRef} className="relative w-full pt-24 sm:pt-28 pb-2">
+          {/* Mascot gliding smoothly from 0% (left) to 100% (right) via GPU transform */}
           <div
-            className="pointer-events-none absolute bottom-3 will-change-transform"
+            ref={mascotWrapRef}
+            className="pointer-events-none absolute left-0 bottom-3 will-change-transform"
             style={{
-              left: `${progress}%`,
-              transform: "translateX(-58%)",
+              transform: "translate3d(0px, 0, 0) translateX(-58%)",
             }}
           >
-            <div className="relative w-[96px] h-[82px] sm:w-[114px] sm:h-[97px] animate-mascot-bob">
-              <Image
-                src="/mascots/loader.webp"
-                alt="Astro-Wolf flying across the loading bar"
-                width={220}
-                height={188}
-                unoptimized
-                priority
-                onLoad={() => setSpriteReady(true)}
-                onError={() => setSpriteReady(true)}
-                className="w-full h-full object-contain drop-shadow-[0_6px_18px_rgba(56,189,248,0.30)]"
-              />
-            </div>
+            <LoaderMascotSprite onReady={handleSpriteReady} />
           </div>
 
           {/* Loading Bar Rail */}
-          <div className="relative h-2 w-full rounded-full bg-white/[0.08] border border-white/[0.08] overflow-hidden">
-            {/* Glowing jetpack-colored progress fill */}
-            <div
-              className="relative h-full rounded-full bg-gradient-to-r from-amber-400/80 via-sky-400 to-cyan-200 shadow-[0_0_16px_rgba(56,189,248,0.7)]"
-              style={{ width: `${progress}%` }}
-            >
-              {/* Bright leading tip spark */}
-              <span
-                aria-hidden="true"
-                className="absolute right-0 top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_10px_#ffffff,0_0_18px_#38bdf8]"
+          <div className="relative h-2 w-full rounded-full bg-white/[0.08] border border-white/[0.08]">
+            <div className="relative h-full w-full rounded-full overflow-hidden">
+              {/* Crisp monochrome progress fill (GPU scaleX, zero layout reflow) */}
+              <div
+                ref={barFillRef}
+                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-zinc-400 via-zinc-100 to-white shadow-[0_0_12px_rgba(255,255,255,0.45)] will-change-transform"
+                style={{ transform: "scaleX(0)" }}
               />
             </div>
+
+            {/* Bright white leading tip spark (GPU translate3d, never stretched) */}
+            <span
+              ref={sparkRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute left-0 top-1/2 h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_10px_#ffffff,0_0_16px_rgba(255,255,255,0.55)] will-change-transform"
+              style={{
+                transform: "translate3d(0px, -50%, 0) translateX(-50%)",
+                opacity: 0,
+              }}
+            />
           </div>
         </div>
 
         {/* Status & Percentage Row */}
         <div className="mt-2.5 w-full flex items-center justify-between text-[12px] font-mono">
-          <span className="text-zinc-400">{getStatusLabel(roundedProgress)}</span>
-          <span className="tabular-nums text-zinc-200 font-semibold">
-            {roundedProgress}%
+          <span ref={statusTextRef} className="text-zinc-400">
+            Initializing orbit...
+          </span>
+          <span
+            ref={pctTextRef}
+            className="tabular-nums text-zinc-200 font-semibold"
+          >
+            0%
           </span>
         </div>
 

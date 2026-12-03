@@ -53,6 +53,39 @@ body {
   background-size: 240px 240px;
 }
 
+/* Dense multi-layer crisp white starfield for SpaceLoader (matches SpaceBackground) */
+.starfield-dense {
+  background-color: #09090b;
+  background-image:
+    /* Layer 1: bright white stars */
+    radial-gradient(1.5px 1.5px at 24px 36px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 142px 84px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.8px 1.8px at 88px 172px, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(1.5px 1.5px at 194px 196px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.4px 1.4px at 176px 26px, rgba(255, 255, 255, 0.78), transparent),
+    radial-gradient(1.5px 1.5px at 42px 134px, rgba(255, 255, 255, 0.82), transparent),
+    /* Layer 2: medium crisp stars */
+    radial-gradient(1.2px 1.2px at 64px 22px, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.2px 1.2px at 118px 54px, rgba(255, 255, 255, 0.58), transparent),
+    radial-gradient(1.2px 1.2px at 16px 96px, rgba(255, 255, 255, 0.62), transparent),
+    radial-gradient(1.2px 1.2px at 96px 118px, rgba(255, 255, 255, 0.68), transparent),
+    radial-gradient(1.2px 1.2px at 148px 138px, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.2px 1.2px at 54px 146px, rgba(255, 255, 255, 0.60), transparent),
+    /* Layer 3: fine dense star dust */
+    radial-gradient(1px 1px at 12px 18px, rgba(255, 255, 255, 0.42), transparent),
+    radial-gradient(1px 1px at 48px 44px, rgba(255, 255, 255, 0.36), transparent),
+    radial-gradient(1px 1px at 84px 16px, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 28px 76px, rgba(255, 255, 255, 0.38), transparent),
+    radial-gradient(1px 1px at 72px 68px, rgba(255, 255, 255, 0.44), transparent),
+    radial-gradient(1px 1px at 102px 92px, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 62px 104px, rgba(255, 255, 255, 0.48), transparent),
+    radial-gradient(1px 1px at 18px 108px, rgba(255, 255, 255, 0.32), transparent);
+  background-size:
+    211px 211px, 211px 211px, 211px 211px, 211px 211px, 211px 211px, 211px 211px,
+    157px 157px, 157px 157px, 157px 157px, 157px 157px, 157px 157px, 157px 157px,
+    113px 113px, 113px 113px, 113px 113px, 113px 113px, 113px 113px, 113px 113px, 113px 113px, 113px 113px;
+}
+
 .font-handwriting {
   font-family: var(--font-caveat), cursive;
 }
