@@ -158,6 +158,11 @@ body {
   }
 }
 
+/* Hide splash loader before first paint when already seen in session */
+html[data-splash-done="1"] #space-loader-overlay {
+  display: none !important;
+}
+
 /* Light mode support toggled from Settings dropdown */
 html[data-theme="light"] {
   filter: invert(0.93) hue-rotate(180deg);

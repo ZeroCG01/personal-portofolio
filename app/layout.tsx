@@ -7,6 +7,7 @@ import { ProfileHeader } from "@/components/ProfileHeader";
 import { TabBar } from "@/components/TabBar";
 import { Footer } from "@/components/Footer";
 import { ChatProvider } from "@/components/ChatProvider";
+import { SpaceLoader } from "@/components/SpaceLoader";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -92,6 +93,17 @@ export default function RootLayout({
         className={`${inter.variable} ${caveat.variable} bg-[#09090b] text-[#f4f4f5] min-h-screen selection:bg-white/20 selection:text-white`}
         suppressHydrationWarning
       >
+        {/* Hide splash loader pre-paint if already seen this session or reduced motion is enabled */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(sessionStorage.getItem('alif_portfolio_splash_v1')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.splashDone='1';}}catch(e){}})();",
+          }}
+        />
+
+        {/* Once-per-session Space Loading Screen with Jetpack Astro-Wolf */}
+        <SpaceLoader />
+
         {/* Crisp Outer Space Starfield + Occasional Shooting Stars */}
         <SpaceBackground />
 
